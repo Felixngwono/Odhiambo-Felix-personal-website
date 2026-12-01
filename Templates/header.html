@@ -1,4 +1,5 @@
 {% load static %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link href="{% static 'images/logo.PNG' %}" rel="icon" />
 <title>{% block title %}{{ site_name }}{% endblock %}</title>
 <meta name="description" content="{% block meta_description %}{{ site_description }}{% endblock %}">
@@ -81,24 +82,27 @@ if ('serviceWorker' in navigator) {
             <div class="flex items-center gap-3">
 
                 <!-- Search -->
-                <form method="GET" action="{% url 'search' %}" class="hidden md:flex items-center">
-
-                    {% csrf_token %}
+                <form method="GET" action="{% url 'search' %}" role="search" class="hidden sm:flex items-center overflow-hidden rounded-full border border-gray-600 bg-gray-700 transition focus-within:border-emerald-400 focus-within:ring-2 focus-within:ring-emerald-400/30">
 
                     <input type="search" name="searched"
-                           class="w-36 lg:w-56 px-3 py-2 rounded-l-lg border border-gray-700 bg-gray-700 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500"
-                           placeholder="Search..." aria-label="Search">
+                           class="w-32 lg:w-48 px-4 py-2 bg-transparent text-sm text-white placeholder-gray-300 focus:outline-none"
+                           placeholder="Search..." aria-label="Search the site">
 
                     <button type="submit"
-                            class="px-3 py-2 bg-green-500 hover:bg-green-600 text-white rounded-r-lg transition">
+                            class="inline-flex h-10 w-10 items-center justify-center bg-emerald-500 hover:bg-emerald-400 text-white transition" aria-label="Submit search">
                         <i class="fa-solid fa-magnifying-glass"></i>
                     </button>
 
                 </form>
 
+                <a href="{% url 'search' %}" aria-label="Search the site" title="Search"
+                   class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-700 hover:bg-emerald-600 transition">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                </a>
+
                 <!-- Public site -->
                 <a href="{% url 'me' %}"
-                   title="View public site"
+                   title="View public site" aria-label="View public site"
                    class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-700 hover:bg-green-600 transition">
                     <i class="fa-solid fa-globe"></i>
                 </a>
@@ -112,7 +116,7 @@ if ('serviceWorker' in navigator) {
                     <button type="button" onclick="toggleNotificationPanel(event)"
                             title="Notifications"
                             aria-label="Notifications" aria-haspopup="true" aria-expanded="false"
-                            class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-700 hover:bg-green-600 transition">
+                            class="relative inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-700 text-white hover:bg-emerald-600 transition focus:outline-none focus:ring-2 focus:ring-emerald-300">
 
                         <i class="fa-solid fa-bell"></i>
 

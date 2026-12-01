@@ -1,20 +1,56 @@
-{% extends 'header.html' %}
+{% extends "header.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Job application | {{ site_name }}{% endblock %}
 
 {% block content %}
-        {% include "sidebar.html" %}
-{% load widget_tweaks %}
-{% load static %}
+{% include "sidebar.html" %}
 
-<div class="flex flex-col sm:ml-64 min-h-screen">
+<div class="flex min-h-screen flex-col bg-slate-100 sm:ml-64">
+    <main class="flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+        <div class="mx-auto w-full max-w-5xl">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-900 p-7 text-white shadow-xl sm:p-10">
+                <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-cyan-200">
+                    <i class="fa-solid fa-briefcase" aria-hidden="true"></i> Careers
+                </p>
+                <h1 class="mt-4 text-3xl font-black sm:text-4xl">Job application</h1>
+                <p class="mt-2 max-w-xl text-sm leading-6 text-slate-300">Share your details and supporting documents with the hiring team.</p>
+            </section>
 
-    <!-- Scrollable Content -->
-    <main class="flex-1 pt-20 p-6">
-        <form action='' method='POST'>
-   {% csrf_token %}
-   {{form.as_p}}
-<button type='submit'>submit application form</button>
-        </main>
+            <form method="post" enctype="multipart/form-data" class="mt-6 rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="mb-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{{ form.non_field_errors }}</div>{% endif %}
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div>
+                        <label for="{{ form.job.id_for_label }}" class="block text-sm font-bold text-slate-700">Role</label>
+                        {% render_field form.job class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20" %}
+                        {% if form.job.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.job.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div>
+                        <label for="{{ form.applicant_name.id_for_label }}" class="block text-sm font-bold text-slate-700">Full name</label>
+                        {% render_field form.applicant_name class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/20" placeholder="Your full name" %}
+                        {% if form.applicant_name.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.applicant_name.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="{{ form.resume.id_for_label }}" class="block text-sm font-bold text-slate-700">Resume</label>
+                        {% render_field form.resume class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20" accept=".pdf,.doc,.docx" %}
+                        <p class="mt-1.5 text-xs text-slate-500">Upload a PDF or Word document.</p>
+                        {% if form.resume.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.resume.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label for="{{ form.cover_letter.id_for_label }}" class="block text-sm font-bold text-slate-700">Cover letter <span class="font-normal text-slate-400">(optional)</span></label>
+                        {% render_field form.cover_letter class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 p-3 text-sm text-slate-700 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/20" accept=".pdf,.doc,.docx" %}
+                        {% if form.cover_letter.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.cover_letter.errors|join:", " }}</p>{% endif %}
+                    </div>
+                </div>
+                <div class="mt-7 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800">
+                        <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Submit application
+                    </button>
+                    <a href="{% url 'job_list' %}" class="rounded-xl bg-slate-100 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </main>
 </div>
- 
-{% include "footer.html" %}
 {% endblock content %}

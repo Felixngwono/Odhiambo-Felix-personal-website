@@ -1,14 +1,58 @@
 {% extends "header.html" %}
-{% block content %}
-        {% include "sidebar.html" %}
+{% load widget_tweaks %}
 
-<div class="ml-64 w-[calc(100%-16rem)]">
-    <b><u>SMS messaging</u></b>
-<br>
-<form action="" method="POST" enctype="multipart/form-data">
-    {% csrf_token %}
-    {{form.as_p}}
-    <input type='submit' value="send message">
-</form>
-{% include "footer.html" %}
+{% block title %}Compose message | {{ site_name }}{% endblock %}
+
+{% block content %}
+{% include "sidebar.html" %}
+
+<div class="flex min-h-screen flex-col bg-slate-100 sm:ml-64">
+    <main class="flex-1 px-4 pb-10 pt-24 sm:px-6 lg:px-8">
+        <div class="mx-auto w-full max-w-5xl">
+            <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 p-7 text-white shadow-xl sm:p-10">
+                <div class="relative flex flex-wrap items-end justify-between gap-5">
+                    <div>
+                        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-teal-200">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Communications
+                        </p>
+                        <h1 class="mt-4 text-3xl font-black sm:text-4xl">Compose a message</h1>
+                        <p class="mt-2 max-w-xl text-sm leading-6 text-slate-300">Create a message and add it to the communications inbox.</p>
+                    </div>
+                    <a href="{% url 'admins' %}" class="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold hover:bg-white/15">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to dashboard
+                    </a>
+                </div>
+            </section>
+
+            <section class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(16rem,.8fr)]">
+                <form method="post" class="rounded-3xl bg-white p-6 shadow-sm sm:p-8">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}<div class="mb-5 rounded-xl bg-rose-50 p-4 text-sm text-rose-700">{{ form.non_field_errors }}</div>{% endif %}
+                    <div>
+                        <label for="{{ form.name.id_for_label }}" class="block text-sm font-bold text-slate-700">Recipient or subject</label>
+                        {% render_field form.name class="mt-1.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20" placeholder="Enter a name or subject" %}
+                        {% if form.name.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.name.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div class="mt-5">
+                        <label for="{{ form.messaging.id_for_label }}" class="block text-sm font-bold text-slate-700">Message</label>
+                        {% render_field form.messaging class="mt-1.5 min-h-40 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 leading-6 text-slate-900 focus:border-teal-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-600/20" rows="6" placeholder="Write your message..." %}
+                        {% if form.messaging.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.messaging.errors|join:", " }}</p>{% endif %}
+                    </div>
+                    <div class="mt-6 flex flex-wrap gap-3 border-t border-slate-100 pt-5">
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-teal-700 px-5 py-3 text-sm font-bold text-white hover:bg-teal-800">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Save message
+                        </button>
+                        <a href="{% url 'admins' %}" class="rounded-xl bg-slate-100 px-5 py-3 text-sm font-bold text-slate-700 hover:bg-slate-200">Cancel</a>
+                    </div>
+                </form>
+
+                <aside class="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
+                    <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-700"><i class="fa-regular fa-message"></i></span>
+                    <h2 class="mt-4 text-lg font-extrabold text-slate-900">A clear message goes further</h2>
+                    <p class="mt-2 text-sm leading-6 text-slate-500">Use a specific recipient or subject, keep the message focused, and review it before saving.</p>
+                </aside>
+            </section>
+        </div>
+    </main>
+</div>
 {% endblock content %}

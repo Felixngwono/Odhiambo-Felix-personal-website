@@ -76,6 +76,7 @@ from .forms import (
     OurSiblingsForm,
     PortfolioForm,
     ProjectForm,
+    ProjectScreenshotFormSet,
     SiblingForm,
     SkillForm,
     SupportForm,
@@ -1341,7 +1342,7 @@ def blog_details(request, pk):
     return render(request, 'blog_details.html', context)
 
 
-@login_required(login_url='login')
+@owner_required
 def add_blog(request):
     form = BlogForm()
     if request.method == 'POST':
@@ -1358,7 +1359,7 @@ def add_blog(request):
     context = {'form': form, 'post': None}
     return render(request, 'add_blog.html', context)
 
-@login_required(login_url='login')
+@owner_required
 def update_blog(request, pk):
     blog =get_object_or_404(BlogPost,id=pk)
 
@@ -1372,7 +1373,7 @@ def update_blog(request, pk):
         form = BlogForm(instance=blog)
     return render(request, 'update_blog.html', {'form': form, 'blog': blog, 'post': blog})
 
-@login_required(login_url='login')
+@owner_required
 def delete_blog(request, pk):
     b = get_object_or_404(BlogPost, pk=pk)
     form = BlogForm(instance=b)
@@ -3260,13 +3261,21 @@ def project_detail(request, project_id):
 def add_project(request):
     if request.method == "POST":
         form = ProjectForm(request.POST, request.FILES)
-        if form.is_valid():
-            form.save()
+        screenshot_formset = ProjectScreenshotFormSet(request.POST, request.FILES)
+        if form.is_valid() and screenshot_formset.is_valid():
+            project = form.save()
+            screenshot_formset.instance = project
+            screenshot_formset.save()
             messages.success(request, "Project added successfully.")
             return redirect('projects_list')
     else:
         form = ProjectForm()
-    return render(request, 'project_form.html', {'form': form, 'project': None})
+        screenshot_formset = ProjectScreenshotFormSet()
+    return render(request, 'project_form.html', {
+        'form': form,
+        'project': None,
+        'screenshot_formset': screenshot_formset,
+    })
 
 
 # Edit an existing project
@@ -3275,13 +3284,20 @@ def edit_project(request, project_id):
     project = get_object_or_404(Project, id=project_id)
     if request.method == "POST":
         form = ProjectForm(request.POST, request.FILES, instance=project)
-        if form.is_valid():
+        screenshot_formset = ProjectScreenshotFormSet(request.POST, request.FILES, instance=project)
+        if form.is_valid() and screenshot_formset.is_valid():
             form.save()
+            screenshot_formset.save()
             messages.success(request, "Project updated successfully.")
             return redirect('projects_list')
     else:
         form = ProjectForm(instance=project)
-    return render(request, 'project_form.html', {'form': form, 'project': project})
+        screenshot_formset = ProjectScreenshotFormSet(instance=project)
+    return render(request, 'project_form.html', {
+        'form': form,
+        'project': project,
+        'screenshot_formset': screenshot_formset,
+    })
 
 
 # Delete a project

@@ -3,6 +3,7 @@ from django.conf.urls.static import static
 from django.contrib.auth import views as auth_views
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
+from django.views.generic import TemplateView
 
 from .seo import SITEMAPS, robots_txt
 
@@ -143,6 +144,8 @@ urlpatterns = [
     path('index/',index,name='index' ),
     path('contact-submit/', public_contact, name='public_contact'),
     path('newsletter-subscribe/', newsletter_subscribe, name='newsletter_subscribe'),
+    path('privacy/', TemplateView.as_view(template_name='privacy_policy.html'), name='privacy_policy'),
+    path('terms/', TemplateView.as_view(template_name='terms_of_service.html'), name='terms_of_service'),
 
     path('search/',search,name='search' ),
 

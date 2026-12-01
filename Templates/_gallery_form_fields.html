@@ -1,38 +1,39 @@
-{% load widget_tweaks %}
-
-<!-- ================= FORM FIELDS (shared by upload + edit) ================= -->
-
+<!-- Shared fields for the media upload and edit forms. -->
 <div class="space-y-5">
-
-    <!-- Title -->
     <div>
         <label class="block text-sm font-bold text-slate-700" for="{{ form.title.id_for_label }}">Title</label>
-        {% render_field form.title class="w-full mt-1.5 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900" placeholder="What is this called?" %}
-        {% if form.title.errors %}
-        <p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.title.errors|join:", " }}</p>
-        {% endif %}
+        <input type="text" name="{{ form.title.html_name }}" id="{{ form.title.id_for_label }}"
+               value="{{ form.title.value|default_if_none:'' }}" maxlength="255" required
+               class="w-full mt-1.5 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900"
+               placeholder="What is this called?" {% if form.title.errors %}aria-invalid="true"{% endif %}>
+        {% if form.title.errors %}<p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.title.errors|join:", " }}</p>{% endif %}
     </div>
 
-    <!-- Image -->
     <div>
         <label class="block text-sm font-bold text-slate-700" for="{{ form.image.id_for_label }}">Image</label>
-        {% render_field form.image class="w-full mt-1.5 p-3 border border-slate-200 rounded-xl bg-slate-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %}
+        <input type="file" name="{{ form.image.html_name }}" id="{{ form.image.id_for_label }}" accept="image/*"
+               class="w-full mt-1.5 p-3 border border-slate-200 rounded-xl bg-slate-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+               {% if form.image.errors %}aria-invalid="true"{% endif %}>
         <p class="mt-1.5 text-xs text-slate-400">JPG, PNG or WEBP.</p>
+        {% if form.image.errors %}<p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.image.errors|join:", " }}</p>{% endif %}
     </div>
 
-    <!-- Video -->
     <div>
         <label class="block text-sm font-bold text-slate-700" for="{{ form.video.id_for_label }}">Video</label>
-        {% render_field form.video class="w-full mt-1.5 p-3 border border-slate-200 rounded-xl bg-slate-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %}
+        <input type="file" name="{{ form.video.html_name }}" id="{{ form.video.id_for_label }}" accept="video/*"
+               class="w-full mt-1.5 p-3 border border-slate-200 rounded-xl bg-slate-50 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+               {% if form.video.errors %}aria-invalid="true"{% endif %}>
         <p class="mt-1.5 text-xs text-slate-400">MP4, MOV or WEBM. Leave empty for an image only.</p>
+        {% if form.video.errors %}<p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.video.errors|join:", " }}</p>{% endif %}
     </div>
 
-    <!-- Caption -->
     <div>
         <label class="block text-sm font-bold text-slate-700" for="{{ form.caption.id_for_label }}">Caption</label>
-        {% render_field form.caption class="w-full mt-1.5 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 leading-relaxed" rows="4" placeholder="A sentence about the moment." %}
+        <textarea name="{{ form.caption.html_name }}" id="{{ form.caption.id_for_label }}" rows="4"
+                  class="w-full mt-1.5 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-900 leading-relaxed"
+                  placeholder="A sentence about the moment." {% if form.caption.errors %}aria-invalid="true"{% endif %}>{{ form.caption.value|default_if_none:'' }}</textarea>
+        {% if form.caption.errors %}<p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.caption.errors|join:", " }}</p>{% endif %}
     </div>
-
 </div>
 
 {% if form.non_field_errors %}

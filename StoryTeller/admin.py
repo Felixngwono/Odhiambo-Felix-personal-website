@@ -22,6 +22,7 @@ from .models import (
     Notification,
     PortfolioItem,
     Project,
+    ProjectScreenshot,
     Sibling,
     SiblingImage,
     SiteSettings,
@@ -130,7 +131,15 @@ class BlogPostAdmin(admin.ModelAdmin):
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ("title", "technologies_used", "featured")
     list_filter = ("featured", "category", "status")
-    search_fields = ("title", "description", "technologies_used")
+    search_fields = ("title", "description", "challenge", "approach", "outcome", "client", "target_audience", "collaborators", "lessons_learned", "technologies_used")
+
+
+class ProjectScreenshotInline(admin.TabularInline):
+    model = ProjectScreenshot
+    extra = 1
+
+
+ProjectAdmin.inlines = [ProjectScreenshotInline]
 
 
 @admin.register(PortfolioItem)

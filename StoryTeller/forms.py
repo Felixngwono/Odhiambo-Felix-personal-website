@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from django.forms import ModelForm
+from django.forms import ModelForm, inlineformset_factory
 
 from .models import (
     FAQ,
@@ -20,6 +20,7 @@ from .models import (
     Notification,
     PortfolioItem,
     Project,
+    ProjectScreenshot,
     Sibling,
     SiblingImage,
     Skill,
@@ -221,6 +222,21 @@ class ProjectForm(ModelForm):
     class Meta:
         model = Project
         fields = '__all__'
+
+
+class ProjectScreenshotForm(ModelForm):
+    class Meta:
+        model = ProjectScreenshot
+        fields = ['image', 'caption']
+
+
+ProjectScreenshotFormSet = inlineformset_factory(
+    Project,
+    ProjectScreenshot,
+    form=ProjectScreenshotForm,
+    extra=3,
+    can_delete=True,
+)
 
 
 

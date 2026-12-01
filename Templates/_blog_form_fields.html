@@ -43,7 +43,16 @@
     <!-- Content -->
     <div class="sm:col-span-2">
         <label class="block text-sm font-bold text-slate-700" for="{{ form.content.id_for_label }}">Content</label>
-        {% render_field form.content class="w-full mt-1.5 px-4 py-3 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-slate-900 leading-relaxed" rows="14" %}
+        <div class="mt-2 flex flex-wrap gap-2 rounded-t-xl border border-b-0 border-slate-200 bg-slate-100 p-2" role="toolbar" aria-label="Text formatting">
+            <button type="button" data-wrap="**" class="rounded-lg bg-white px-3 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Bold">B</button>
+            <button type="button" data-wrap="*" class="rounded-lg bg-white px-3 py-2 text-sm italic text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Italic">I</button>
+            <button type="button" data-wrap="`" class="rounded-lg bg-white px-3 py-2 font-mono text-sm text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Inline code">&lt;/&gt;</button>
+            <button type="button" data-prefix="## " class="rounded-lg bg-white px-3 py-2 text-sm font-bold text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Heading">H2</button>
+            <button type="button" data-prefix="- " class="rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Bullet list">• List</button>
+            <button type="button" data-prefix="&gt; " class="rounded-lg bg-white px-3 py-2 text-sm text-slate-700 shadow-sm hover:bg-indigo-50" aria-label="Quote">❝ Quote</button>
+        </div>
+        {% render_field form.content class="w-full rounded-b-xl border border-slate-200 bg-slate-50 px-4 py-3 text-slate-900 leading-relaxed focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500" rows="16" placeholder="Write your post here. Select text and use the toolbar to format it." %}
+        <p class="mt-1.5 text-xs text-slate-400">Select text and use the toolbar. Formatting is saved as Markdown and displayed safely on the published page.</p>
         {% if form.content.errors %}
         <p class="mt-1.5 text-xs font-semibold text-rose-600">{{ form.content.errors|join:", " }}</p>
         {% endif %}
@@ -72,6 +81,39 @@
     </div>
 
 </div>
+
+<script>
+    (() => {
+        const editor = document.getElementById("{{ form.content.id_for_label }}");
+        if (!editor) return;
+        document.querySelectorAll("[data-wrap], [data-prefix]").forEach((button) => {
+            button.addEventListener("click", () => {
+                const start = editor.selectionStart;
+                const end = editor.selectionEnd;
+                const selected = editor.value.slice(start, end);
+                const wrap = button.dataset.wrap;
+                let replacement;
+                let selectionStart;
+                let selectionEnd;
+                if (wrap) {
+                    replacement = `${wrap}${selected || "text"}${wrap}`;
+                    selectionStart = start + wrap.length;
+                    selectionEnd = selectionStart + (selected || "text").length;
+                } else {
+                    const prefix = button.dataset.prefix;
+                    const lineStart = editor.value.lastIndexOf("\n", Math.max(0, start - 1)) + 1;
+                    replacement = prefix + (selected || "text").replaceAll("\n", `\n${prefix}`);
+                    editor.setRangeText(replacement, lineStart, end, "select");
+                    editor.focus();
+                    return;
+                }
+                editor.setRangeText(replacement, start, end, "select");
+                editor.setSelectionRange(selectionStart, selectionEnd);
+                editor.focus();
+            });
+        });
+    })();
+</script>
 
 <!-- Errors -->
 

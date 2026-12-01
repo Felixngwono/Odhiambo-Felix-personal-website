@@ -645,6 +645,16 @@ class Project(models.Model):
 
     title = models.CharField(max_length=255)
     description = models.TextField()
+    challenge = models.TextField(blank=True, help_text="What problem or need did this project address?")
+    approach = models.TextField(blank=True, help_text="What did you build, and how did you approach it?")
+    outcome = models.TextField(blank=True, help_text="What changed or resulted from the project? Use measurable results when available.")
+    client = models.CharField(max_length=255, blank=True, help_text="Client, employer, or organization, if applicable.")
+    target_audience = models.TextField(blank=True, help_text="Who the project was designed for.")
+    key_features = models.TextField(blank=True, help_text="List the main user-facing features, one per line.")
+    collaborators = models.TextField(blank=True, help_text="Team members or collaborators and their roles, if applicable.")
+    lessons_learned = models.TextField(blank=True, help_text="Key lessons or insights from building this project.")
+    start_date = models.DateField(blank=True, null=True)
+    completion_date = models.DateField(blank=True, null=True)
     image = models.ImageField(upload_to='project_images/', blank=True, null=True)
     github_link = models.URLField(blank=True, null=True)  # Optional GitHub link
     live_demo = models.URLField(blank=True, null=True)  # Optional demo link
@@ -693,6 +703,19 @@ class Project(models.Model):
         if len(text) <= 170:
             return text
         return text[:170].rsplit(' ', 1)[0] + '...'
+
+
+class ProjectScreenshot(models.Model):
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='screenshots')
+    image = models.ImageField(upload_to='project_screenshots/')
+    caption = models.CharField(max_length=255, blank=True)
+    sort_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ['sort_order', 'id']
+
+    def __str__(self):
+        return self.caption or f"Screenshot for {self.project.title}"
 
 class Certification(models.Model):
     title = models.CharField(max_length=255)

@@ -23,6 +23,36 @@
     <link href="{% static 'images/logo.PNG' %}" rel="icon" />
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --ink:#172b3a; --accent:#087f78; --paper:#f7f8f6; }
+        html { scroll-behavior:smooth; scroll-padding-top:5.5rem; }
+        body { font-family:'DM Sans',sans-serif; background:var(--paper); color:var(--ink); }
+        h1,h2,h3,h4 { font-family:'Manrope',sans-serif; letter-spacing:-.035em; }
+        header { background:rgba(255,255,255,.96); border-color:#e7ecea; box-shadow:0 8px 26px rgba(20,39,45,.08); }
+        header nav a { font-size:.875rem; font-weight:600; color:#52616b; padding:.6rem .15rem; }
+        header nav a:hover { color:var(--accent); }
+        header button { font-size:0; }
+        header button::before { content:"☰"; font-size:1.5rem; line-height:1; }
+        main > section:first-child { isolation:isolate; background:#10222f; }
+        main > section:first-child::before { content:""; position:absolute; z-index:-2; inset:-6%; background:url("{% static 'images/optimized/felix-about.webp' %}") center 47%/cover no-repeat; opacity:.88; filter:saturate(1.12); animation:hero-image-drift 18s ease-in-out infinite alternate; will-change:transform; }
+        main > section:first-child::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(9,24,35,.80) 0%,rgba(9,32,43,.54) 47%,rgba(9,32,43,.22) 100%),linear-gradient(0deg,rgba(9,24,35,.32),transparent 58%); pointer-events:none; }
+        main > section:first-child > div { position:relative; z-index:1; }
+        @keyframes hero-image-drift { from { transform:scale(1) translate3d(-1%,0,0); } to { transform:scale(1.15) translate3d(1%,-1.5%,0); } }
+        main > section:first-child h1 { max-width:12ch; font-size:clamp(3.1rem,6vw,5.6rem); line-height:1.04; }
+        main > section:first-child h2 { max-width:24ch; }
+        main > section:first-child img { box-shadow:0 35px 90px rgba(0,0,0,.35); }
+        main > section:nth-of-type(2) { background:linear-gradient(115deg,#edf5f2 0%,#f7f8f6 48%,#e9f1f2 100%); }
+        main section:not(:first-child) { scroll-margin-top:5rem; }
+        main section:not(:first-child) > div { width:100%; max-width:none; margin-inline:0; background-color:inherit; }
+        main section.bg-slate-100 { background:#f3f6f4; }
+        main section .rounded-3xl, main section .rounded-2xl { box-shadow:0 14px 42px rgba(22,42,49,.07); }
+        main section a, header a, button { transition:all .2s ease; }
+        main section a:focus-visible, header a:focus-visible, button:focus-visible { outline:3px solid #38bdb0; outline-offset:3px; }
+        @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; } }
+    </style>
 
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -51,28 +81,27 @@
 
 <!-- ================= NAVIGATION ================= -->
 
-<header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-slate-200 shadow-sm">
+<header class="fixed top-0 left-0 right-0 z-50 border-b backdrop-blur-xl">
 
     <div class="w-full px-6 sm:px-8 lg:px-12 xl:px-16">
 
-        <div class="flex items-center justify-between h-20">
+        <div class="flex items-center justify-between h-[76px]">
 
             <!-- Logo -->
 
-            <a href="#" class="flex items-center space-x-3">
+            <a href="#top" class="flex items-center space-x-3" aria-label="{{ owner_name }} home">
 
-                <img src="{% static 'images/logo.PNG' %}"
-                     class="w-12 h-12 rounded-full shadow-md">
+                <img src="{% static 'images/optimized/felix-odhiambo.webp' %}" alt="" class="w-11 h-11 rounded-full ring-2 ring-teal-700/15 object-cover">
 
                 <div>
 
-                    <h1 class="font-black text-xl text-slate-900">
+                    <span class="block font-extrabold text-base sm:text-lg leading-tight text-slate-900">
 
                         {{ owner_name }}
 
-                    </h1>
+                    </span>
 
-                    <p class="text-xs text-slate-500">
+                    <p class="mt-1 text-[11px] font-medium tracking-wide text-slate-500">
 
                         {{ site_tagline|default:"Software Developer" }}
 
@@ -84,7 +113,7 @@
 
             <!-- Desktop Menu -->
 
-            <nav class="hidden lg:flex items-center space-x-7 xl:space-x-10">
+            <nav class="hidden xl:flex items-center gap-6">
 
                 <a href="#about" class="hover:text-blue-600 transition">About</a>
 
@@ -92,11 +121,7 @@
 
                 <a href="#projects" class="hover:text-blue-600 transition">Projects</a>
 
-                <a href="#education" class="hover:text-blue-600 transition">Education</a>
-
                 <a href="#blog" class="hover:text-blue-600 transition">Blog</a>
-
-                <a href="#gallery" class="hover:text-blue-600 transition">Gallery</a>
 
                 <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
 
@@ -104,12 +129,12 @@
 
             <!-- Buttons -->
 
-            <div class="hidden lg:flex items-center gap-3">
+            <div class="hidden xl:flex items-center gap-3">
 
                 {% if request.user.is_authenticated %}
 
                 <a href="{% url 'index' %}"
-                   class="px-5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100">
+                   class="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50">
 
                     Dashboard
 
@@ -118,7 +143,7 @@
                 {% else %}
 
                 <a href="{% url 'login' %}"
-                   class="px-5 py-2 rounded-xl border border-slate-300 hover:bg-slate-100">
+                   class="rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50">
 
                     Login
 
@@ -128,7 +153,7 @@
 
                 <a href="{{ cv_url }}"
                    download
-                   class="px-6 py-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700">
+                   class="rounded-full bg-teal-700 px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-teal-800">
 
                     Download CV
 
@@ -140,7 +165,7 @@
 
             <button
             @click="mobileMenu=!mobileMenu"
-            class="lg:hidden text-3xl">
+            class="xl:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 text-slate-700 hover:bg-slate-50" aria-label="Toggle navigation" :aria-expanded="mobileMenu.toString()">
 
                 ☰
 
@@ -155,7 +180,7 @@
     <div
     x-show="mobileMenu"
     x-transition
-    class="lg:hidden bg-white border-t">
+    class="xl:hidden max-h-[calc(100vh-76px)] overflow-y-auto bg-white border-t border-slate-100 shadow-xl">
 
         <a href="#about" class="block px-6 py-4 hover:bg-slate-100">About</a>
 
@@ -189,7 +214,7 @@
 
 <!-- ================= HERO ================= -->
 
-<section class="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center pt-24 pb-16">
+<section id="top" class="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 flex items-center pt-24 pb-16">
 
     <!-- Background Blur -->
 
@@ -284,7 +309,8 @@
                 <div class="relative">
 
                     <img
-                    src="{% static 'images/Fel14.jpg' %}"
+                    src="{% static 'images/optimized/felix-odhiambo.webp' %}"
+                    alt="Portrait of {{ owner_name }}"
                     class="w-[430px] h-[550px] object-cover rounded-[40px] shadow-2xl border-8 border-white/10">
 
                     <!-- Floating Card -->
@@ -305,23 +331,10 @@
 
                     </div>
 
-                    <div class="absolute -right-10 bottom-10 bg-white rounded-3xl p-5 shadow-2xl">
-
-                        <h3 class="font-bold text-3xl text-green-600">
-
-                            100%
-
-                        </h3>
-
-                        <p class="text-gray-500">
-
-                            Passion Driven
-
-                        </p>
-
+                    <div class="absolute -right-10 bottom-10 rounded-3xl bg-white p-5 shadow-2xl">
+                        <h3 class="text-3xl font-bold text-green-600">100%</h3>
+                        <p class="text-gray-500">Passion Driven</p>
                     </div>
-
-                </div>
 
             </div>
 
@@ -454,7 +467,8 @@
             <div class="relative">
 
                 <img
-                src="{% static 'images/Fel16.jpg' %}"
+                src="{% static 'images/optimized/felix-about.webp' %}"
+                alt="{{ owner_name }} outdoors"
                 class="w-full max-w-md mx-auto rounded-3xl shadow-2xl object-cover">
 
                 <div class="absolute -bottom-6 -right-6 bg-blue-600 text-white rounded-2xl px-6 py-5 shadow-xl">
@@ -763,12 +777,12 @@
 
                 {% if project.image %}
 
-                <img src="{{ project.image.url }}"
+                <img src="{{ project.image.url }}" alt="{{ project.title }} project preview" loading="lazy"
                      class="w-full h-56 object-cover">
 
                 {% else %}
 
-                <img src="{% static 'images/laptop.jpg' %}"
+                <img src="{% static 'images/optimized/laptop.webp' %}" alt="Laptop displaying a software development workspace" loading="lazy"
                      class="w-full h-56 object-cover">
 
                 {% endif %}
@@ -780,6 +794,12 @@
                         {{ project.title }}
 
                     </h3>
+
+                    {% if project.role or project.year %}
+                    <p class="mt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                        {% if project.role %}{{ project.role }}{% endif %}{% if project.role and project.year %} &middot; {% endif %}{% if project.year %}{{ project.year }}{% endif %}
+                    </p>
+                    {% endif %}
 
                     <p class="mt-4 text-gray-600 flex-grow">
 
@@ -808,6 +828,11 @@
                     {% endif %}
 
                     <div class="flex gap-4 mt-8">
+
+                        <a href="{% url 'project_detail' project.pk %}"
+                           class="flex-1 rounded-xl border border-slate-300 py-3 text-center font-semibold text-slate-700 hover:bg-slate-50">
+                            Case study
+                        </a>
 
                         {% if project.live_demo %}
 
@@ -1101,12 +1126,12 @@
 
                 {% if blog.image %}
 
-                <img src="{{ blog.image.url }}"
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" loading="lazy"
                      class="w-full h-52 object-cover">
 
                 {% else %}
 
-                <img src="{% static 'images/blog-1.jpg' %}"
+                <img src="{% static 'images/blog-1.jpg' %}" alt="Technology and software development" loading="lazy"
                      class="w-full h-52 object-cover">
 
                 {% endif %}
@@ -1206,7 +1231,7 @@
 
                 {% if item.image %}
 
-                <img src="{{ item.image.url }}"
+                <img src="{{ item.image.url }}" alt="{{ item.title }}" loading="lazy"
                      class="w-full h-48 object-cover rounded-2xl mb-6">
 
                 {% endif %}
@@ -1599,7 +1624,7 @@
 
                     {% if testimonial.image %}
 
-                    <img src="{{ testimonial.image.url }}"
+                    <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}" loading="lazy"
                          class="w-12 h-12 rounded-full object-cover">
 
                     {% else %}
@@ -1694,7 +1719,7 @@
 
                 {% if image.image %}
 
-                <img src="{{ image.image.url }}"
+                <img src="{{ image.image.url }}" alt="{{ image.title }}{% if image.caption %}: {{ image.caption }}{% endif %}" loading="lazy"
                      class="w-full h-full object-cover transition duration-700 group-hover:scale-110">
 
                 {% endif %}
@@ -1901,8 +1926,7 @@
 
                 <p class="mt-4 text-blue-100 max-w-xl">
 
-                    Get an email whenever I publish a new article, release a
-                    project or share an update. No spam, ever.
+                    Join the mailing list for occasional project, writing, and site updates.
 
                 </p>
 
@@ -2317,6 +2341,11 @@
             </p>
 
         </div>
+
+        <nav class="mt-5 flex justify-center gap-6 text-sm" aria-label="Legal links">
+            <a href="{% url 'privacy_policy' %}" class="hover:text-white">Privacy policy</a>
+            <a href="{% url 'terms_of_service' %}" class="hover:text-white">Terms of use</a>
+        </nav>
 
     </div>
 

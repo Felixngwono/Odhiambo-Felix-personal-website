@@ -1,0 +1,42 @@
+{% extends "legal_base.html" %}
+
+{% block title %}Privacy policy | {{ site_name }}{% endblock %}
+
+{% block legal_content %}
+<p class="text-xs font-bold uppercase tracking-[.18em] text-teal-700">Privacy</p>
+<h1 class="mt-3 text-3xl font-black tracking-tight text-slate-950 sm:text-4xl">Privacy policy</h1>
+<p class="mt-3 text-sm text-slate-500">Last updated 16 November 2026</p>
+
+<div class="mt-8 space-y-7 text-[15px] leading-7 text-slate-600">
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">Information this site collects</h2>
+        <p class="mt-2">Depending on which features you use, this site may store information you submit through its forms:</p>
+        <ul class="mt-3 list-disc space-y-2 pl-6">
+            <li>Contact requests: your name, email address, phone number, and message.</li>
+            <li>Newsletter subscriptions: your email address and the date you subscribed.</li>
+            <li>Job applications: your name and any resume or cover letter you upload.</li>
+            <li>Account and profile details you provide when registering or updating an account.</li>
+        </ul>
+    </section>
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">How information is used</h2>
+        <p class="mt-2">Submitted information is used to respond to contact requests, manage newsletter subscriptions, review applications, and operate the account and site features you choose to use. Uploaded application documents are available to authorized site administrators for application review.</p>
+    </section>
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">Storage and sharing</h2>
+        <p class="mt-2">Form submissions are stored by the website, and uploaded files are kept in its media storage. Information may be processed by the hosting or technical providers needed to operate the site. It is not sold through this website.</p>
+    </section>
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">Cookies and site operation</h2>
+        <p class="mt-2">The site may use essential browser storage, such as session and security cookies, to support sign-in and form protection. Your browser can manage or clear cookies, though some account features may then stop working.</p>
+    </section>
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">Your requests</h2>
+        <p class="mt-2">To ask about information you submitted, or to request an update or removal, contact{% if site_owner.email %} <a class="font-semibold text-teal-800 underline" href="mailto:{{ site_owner.email }}">{{ site_owner.email }}</a>{% else %} the site owner through the <a class="font-semibold text-teal-800 underline" href="{% url 'me' %}#contact">contact form</a>{% endif %}. Newsletter subscribers can use the same contact method to request removal.</p>
+    </section>
+    <section>
+        <h2 class="text-lg font-bold text-slate-900">Changes to this policy</h2>
+        <p class="mt-2">This page may be updated when site features or information practices change. The date at the top shows when the page was last rendered; check this page for the current notice.</p>
+    </section>
+</div>
+{% endblock %}

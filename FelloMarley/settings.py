@@ -54,6 +54,7 @@ INSTALLED_APPS = [
 
     # Third-party apps
     'corsheaders',
+    'widget_tweaks',
 
     # Local apps
     'StoryTeller',

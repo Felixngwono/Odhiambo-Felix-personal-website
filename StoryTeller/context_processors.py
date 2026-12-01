@@ -47,16 +47,19 @@ def dashboard_globals(request):
 
     avatar_url = ''
     notifications_unread = 0
+    recent_notifications = Notification.objects.none()
 
     if user is not None and user.is_authenticated:
         profile_pic = getattr(user, 'profilepic', None)
         if profile_pic:
             avatar_url = profile_pic.url
         notifications_unread = Notification.objects.filter(user=user, read=False).count()
+        recent_notifications = Notification.objects.filter(user=user).order_by('-created_at')[:6]
 
     return {
         'avatar_url': avatar_url,
         'notifications_unread': notifications_unread,
+        'recent_notifications': recent_notifications,
     }
 
 
