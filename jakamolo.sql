@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 22, 2026 at 07:59 AM
+-- Generation Time: Dec 01, 2026 at 01:38 PM
 -- Server version: 10.4.20-MariaDB
 -- PHP Version: 8.0.8
 
@@ -221,7 +221,11 @@ INSERT INTO `auth_permission` (`id`, `name`, `content_type_id`, `codename`) VALU
 (157, 'Can add Site settings', 40, 'add_sitesettings'),
 (158, 'Can change Site settings', 40, 'change_sitesettings'),
 (159, 'Can delete Site settings', 40, 'delete_sitesettings'),
-(160, 'Can view Site settings', 40, 'view_sitesettings');
+(160, 'Can view Site settings', 40, 'view_sitesettings'),
+(161, 'Can add project screenshot', 41, 'add_projectscreenshot'),
+(162, 'Can change project screenshot', 41, 'change_projectscreenshot'),
+(163, 'Can delete project screenshot', 41, 'delete_projectscreenshot'),
+(164, 'Can view project screenshot', 41, 'view_projectscreenshot');
 
 -- --------------------------------------------------------
 
@@ -296,6 +300,7 @@ INSERT INTO `django_content_type` (`id`, `app_label`, `model`) VALUES
 (19, 'StoryTeller', 'notification'),
 (15, 'StoryTeller', 'portfolioitem'),
 (25, 'StoryTeller', 'project'),
+(41, 'StoryTeller', 'projectscreenshot'),
 (16, 'StoryTeller', 'sibling'),
 (34, 'StoryTeller', 'siblingimage'),
 (40, 'StoryTeller', 'sitesettings'),
@@ -402,7 +407,10 @@ INSERT INTO `django_migrations` (`id`, `app`, `name`, `applied`) VALUES
 (77, 'StoryTeller', '0015_certification_credential_id_and_more', '2026-10-20 20:21:16.950547'),
 (78, 'StoryTeller', '0016_experience_myuser_github_url_myuser_headline_and_more', '2026-10-21 07:48:44.542036'),
 (79, 'StoryTeller', '0017_seed_site_identity', '2026-10-21 07:48:44.832293'),
-(80, 'StoryTeller', '0018_myuser_instagram_url', '2026-10-21 07:54:02.527785');
+(80, 'StoryTeller', '0018_myuser_instagram_url', '2026-10-21 07:54:02.527785'),
+(81, 'StoryTeller', '0019_project_approach_project_challenge_project_outcome', '2026-11-16 09:45:45.753953'),
+(82, 'StoryTeller', '0020_project_client_project_completion_date_and_more', '2026-11-16 10:01:23.648000'),
+(83, 'StoryTeller', '0021_project_collaborators_project_lessons_learned', '2026-11-16 12:05:57.593284');
 
 -- --------------------------------------------------------
 
@@ -451,6 +459,7 @@ INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALU
 ('7b98h6a38ncblhrpq7ah4zy72aua23h7', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ9C6:bmfzG1K3xWVOitfIsxNKQMINpjPPzy8KVQUlwK_FZpU', '2026-11-03 12:43:54.456025'),
 ('7c9gbny6ym8l4kxain8yf426o49z3ph3', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ8x6:Z0qmYyAnK9wU2cDURfq5l076j54hnj0SbZyaOeWTtcU', '2026-11-03 12:28:24.176537'),
 ('7vzfo0nnqbod80lt0c0inoxpbbpvgcer', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJFeD:62ONGHF6d4PfPGpJHxdtpa0glhxiVg526jL_J4_OdxM', '2026-11-03 19:37:21.539121'),
+('8deh80e532eb5z8dy0e0ih6qqaymgglj', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xSsHX:vNrsmq22VIJHA3N2MnWnBs9fQMiOOt_7KJzt5jfSg6I', '2026-11-30 08:41:43.734706'),
 ('8dtot2v1vhgozvqmnworz9slkf4039y7', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ951:coC53qgmBIZ_i7WixcbikBQHBYQlu882QPh6H-NgWF4', '2026-11-03 12:36:35.157865'),
 ('8wvsarh3gj46e6jsm4vpd0q2gd9tww5m', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ9xZ:mbrNBDPUk-OUJWCMYtDgtgLA674xbkFNHwuVnrPFLbI', '2026-11-03 13:32:57.814678'),
 ('93072v4toega6mf7btsyfpdqv1vrlwje', '.eJxVjMsOwiAQAP9lz4bQ5VV69O43EGAXWzWQlPZk_HfTpAe9zkzmDSHu2xz2zmtYCCZAuPyyFPOT6yHoEeu9idzqti5JHIk4bRe3Rvy6nu3fYI59hgl8ilaOmc3ovEZTiD1mYiWL4uTNYIfR6Kw9O1kMkpIRlUc0mhS7bAk-X96fN4Q:1xJQZC:c1-Iq38twVmlL78YBzJty_hT1kjl3WXfsg81WeHYCpA', '2026-11-04 07:16:54.217383'),
@@ -463,7 +472,6 @@ INSERT INTO `django_session` (`session_key`, `session_data`, `expire_date`) VALU
 ('aygb6wu5nbub9u8n6h3zqykdj4987jcg', '.eJxVjLsOwjAMAP_FM4oa46RJR3a-IbJrQwsolfqYEP-OKnWA9e50byi8rUPZFpvLqNCBJzj9QuH-aXU3-uB6n1w_1XUexe2JO-zirpPa63K0f4OBlwE6aFB9ynRmkiARzadEDcaYxZNiqyQSUmx8CiEboaCoZbEbt8bcR4bPF-AgN_8:1xJ7wr:3gGi0D4EqlY4WnLvx9OIY3QRXwqt5vfInhpbAU1kLDs', '2026-11-03 11:24:05.021690'),
 ('b9qnwixyv1tt0jladqfgitnf0kfo6iy6', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ9iG:fe6bYceTVdrVCYOeSBkEwWnlzGOaybuCRI9Lj84xNc0', '2026-11-03 13:17:08.081419'),
 ('brq62thtuzlt9lo5crhxga4n305t8ad8', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ4EL:qMCw_J7-BawtykClhcZ8r_2NLJYQtTcWl_fbRwtzgv0', '2026-11-03 07:25:53.564334'),
-('c774d453ctcdrtfmfm6rcowxeaylhna0', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJbc8:xqHVpHog9zRZ1IybwdbQkQDMor3f8IwCHDvwjC21fXg', '2026-11-04 19:04:40.614479'),
 ('c7pss34tuz196pzkktf7nb8vtewbk0ul', '.eJxVjEEOwiAQRe_C2pDC2MK4dN8zEIYZbNVAUtqV8e7apAvd_vfef6kQt3UKW5MlzKwuyhh1-h0ppoeUnfA9llvVqZZ1mUnvij5o02NleV4P9-9gim361rmPxnbAMEhCQGI7YCYXxTsgQAPZokcmy-BS14s9AyORp96QSyLq_QEIvDhv:1ui8l3:X6H7_CWJVmqFtSkg6pmasbTO_tYHGEHkeWVzWg5Iw5c', '2025-08-16 09:42:29.654517'),
 ('d6jfs6ba7q0dp9mki2j3b2x8lm6yt58b', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ8xy:2P8p1OGqV3LwHbk5DWCtrVFhdI2snYJCs0Fhm2Ltrio', '2026-11-03 12:29:18.812915'),
 ('d70hp26zg4xzqpmva6zradug44qu2g3u', '.eJxVjEEOwiAQAP_C2RBodwt49N43kN0utVUDSWlPxr8bkh70OjOZt4p07Es8atriKuqqrFWXX8g0PVNuRh6U70VPJe_byrol-rRVj0XS63a2f4OF6tK-A3gE0zu2wIipC2ycT77vAGcS9lZ4FgNIwQEDOo_DzGImxsGLCerzBeDKN30:1xJ4kf:PcpDRpWkDN9qJS5_BFcNGBlGQaWGHSq1nM0hiVShhqo', '2026-11-03 07:59:17.147896'),
@@ -583,8 +591,8 @@ INSERT INTO `storyteller_blogpost` (`id`, `title`, `content`, `created_at`, `upd
 (2, 'AU election', 'Come 15th Feb, Raila is voted to be the AU chairman. Its also been announced if Raila doesnt win the election, it will be a calamicious crisis to doc Samoei', '2025-02-18 17:55:26.354138', '2025-02-18 17:55:26.354138', 'blog_images/judiciary_F5nziLd.webp', NULL, NULL, NULL, 'story', NULL, 2),
 (3, 'FelloMarley the programmer', 'My first website to bulid was about\' youth empowerment\"', '2025-02-18 17:59:51.140891', '2025-02-20 08:48:25.380439', 'blog_images/flag.jpeg', NULL, NULL, NULL, 'story', NULL, 1),
 (6, 'zxcdfgvb', 'xzxdfgbv', '2025-02-20 13:39:59.277793', '2025-02-20 13:39:59.277793', 'blog_images/carrots_tjrk5F4.jpg', NULL, NULL, NULL, 'story', NULL, 0),
-(8, 'dsfg', 'zxxcdffgg', '2025-03-04 06:39:44.359155', '2025-02-25 00:00:00.000000', 'blog_images/Rivals.jpg', 1, 'drafted', NULL, 'story', NULL, 0),
-(9, 'Sudan Tension', 'south Sudan leaders agrees to easen tension in the country. The country has been faced with severe internal attacks, leadership ideologies', '2025-03-04 09:44:04.223519', '2025-03-04 00:00:00.000000', 'blog_images/dandora.jpg', 2, 'published', NULL, 'story', NULL, 6);
+(8, 'dsfg', 'zxxcdffgg', '2025-03-04 06:39:44.359155', '2025-02-25 00:00:00.000000', 'blog_images/Rivals.jpg', 1, 'drafted', NULL, 'story', NULL, 1),
+(9, 'Sudan Tension', 'south Sudan leaders agrees to easen tension in the country. The country has been faced with severe internal attacks, leadership ideologies', '2025-03-04 09:44:04.223519', '2025-03-04 00:00:00.000000', 'blog_images/dandora.jpg', 2, 'published', NULL, 'story', NULL, 7);
 
 -- --------------------------------------------------------
 
@@ -849,7 +857,9 @@ INSERT INTO `storyteller_imagegallery` (`id`, `title`, `image`, `caption`, `vide
 (19, 'Felix Odhiambo', 'gallery_images/WIN_20260223_20_15_12_Pro.jpg', 'Felix Odhiambo', '', '2026-07-09 07:47:39.270646'),
 (20, 'programmer', 'gallery_images/IMG_20260708_1045382.jpg', 'Captured in a season of life defined by books, lessons, and study.', '', '2026-07-09 07:47:39.270646'),
 (22, 'believe', 'gallery_images/3E0D6A3A6E21709C14D076FCD8665602C654C9A8.jpg', 'believe', '', '2026-07-09 07:47:39.270646'),
-(23, 'up and rocking', 'gallery_images/IMG_20260708_074227.jpg', '', 'gallery_videos/My_team_.mp4', '2026-10-21 06:19:55.333945');
+(23, 'up and rocking', 'gallery_images/IMG_20260708_074227.jpg', '', 'gallery_videos/My_team_.mp4', '2026-10-21 06:19:55.333945'),
+(25, 'Software Programmer', 'gallery_images/Felix_Odhiambo_PAHUz0a.png', 'Hold on, I\'m going to try out Science', '', '2026-11-16 08:55:02.855389'),
+(26, 'when duty calls', 'gallery_images/StoryTeller.png', 'literacy', '', '2026-11-16 12:21:46.278636');
 
 -- --------------------------------------------------------
 
@@ -972,7 +982,7 @@ INSERT INTO `storyteller_myuser` (`id`, `password`, `last_login`, `is_superuser`
 (6, 'pbkdf2_sha256$600000$oqg3oFLGhFB90ZykAy4P3F$0o7HlO58KlGD3IopWHfX1yb/df9C5azEJU3Axlp0/Ow=', '2025-07-29 12:37:49.267646', 0, 'max', '', '', 'max@gmail.com', 0, 1, '2025-07-29 12:37:32.464488', 'carl Max', NULL, 'default.png', NULL, 'male', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (8, 'pbkdf2_sha256$600000$GVyrLGwToZeu8jM74S7jtM$Dg09vLH3DeFX5ZlLvrnBupvpAjq3u03J7jPfMN8MC2U=', '2026-10-21 07:55:30.587449', 0, 'Wanjiku7', '', '', 'faith@gmail.com', 0, 1, '2025-07-29 12:52:27.471243', 'Faith Wanjiku', NULL, 'profiles/20230823_232505.jpg', NULL, 'female', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (9, 'pbkdf2_sha256$600000$W82CLP2KyHBqElGLzX2Wnf$VDXG0EAUGE9M/9FY73sVMSYBoA9SsuFlCTwkjmPsA9o=', '2025-07-29 12:58:06.523841', 0, 'young', '', '', 'young@gmail.com', 0, 1, '2025-07-29 12:57:50.598915', 'Disney Onyango', NULL, 'avatar.png', NULL, 'male', 1, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
-(11, 'pbkdf2_sha256$600000$w6gL2LZSczCqc2TXRas88R$BWjKEj97P7xt5XwqEb7hr5p1TBpZT08B4imjxarFVMk=', '2026-10-21 19:04:40.607648', 1, 'FelloMarley', '', '', 'felixodhiambo@gmail.com', 1, 1, '2025-08-02 09:39:48.669872', 'Felix Odhiambo', 'im a software engineering', 'profiles/IMG_20250731_104429_1.jpg', NULL, 'male', 0, 'https://github.com/Felixngwono', 'Software Developer & Tech Enthusiast', 'https://linkedin.com/in/felixngwono', 'Nairobi, Kenya', NULL, NULL, NULL, NULL),
+(11, 'pbkdf2_sha256$600000$w6gL2LZSczCqc2TXRas88R$BWjKEj97P7xt5XwqEb7hr5p1TBpZT08B4imjxarFVMk=', '2026-11-16 08:41:43.729356', 1, 'FelloMarley', '', '', 'felixodhiambo@gmail.com', 1, 1, '2025-08-02 09:39:48.669872', 'Felix Odhiambo', 'im a software engineering', 'profiles/IMG_20250731_104429_1.jpg', NULL, 'male', 0, 'https://github.com/Felixngwono', 'Software Developer & Tech Enthusiast', 'https://linkedin.com/in/felixngwono', 'Nairobi, Kenya', NULL, NULL, NULL, NULL),
 (30, 'pbkdf2_sha256$600000$oF1xrtm7x3dHxEWJD75mKW$rozWrm1QSu2kBJSgdDqcPIchKIE+JljsmPiBRnsxFCo=', '2025-04-12 16:43:16.000000', 0, 'Ynnot', '', '', 'ynnoty@gmail.com', 0, 1, '2025-04-12 16:40:52.000000', 'Ynnot', NULL, 'avatar.png', NULL, 'male', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL),
 (31, 'pbkdf2_sha256$600000$FxdyW4jX1bYfuA5kqPa5zW$eOtSL7kw9XQpIgEbTPYPE6Uod7zNVT5qaiR6w/s2rKw=', '2025-04-14 11:18:26.001818', 0, 'Amanda', '', '', 'amanda@gmail.com', 0, 1, '2025-03-02 20:36:44.364255', 'Amanda', NULL, 'avatar.png', NULL, 'male', 0, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL);
 
@@ -1099,18 +1109,42 @@ CREATE TABLE `storyteller_project` (
   `role` varchar(150) DEFAULT NULL,
   `status` varchar(20) NOT NULL,
   `year` int(11) DEFAULT NULL,
-  `featured` tinyint(1) NOT NULL
+  `featured` tinyint(1) NOT NULL,
+  `approach` longtext NOT NULL,
+  `challenge` longtext NOT NULL,
+  `outcome` longtext NOT NULL,
+  `client` varchar(255) NOT NULL,
+  `completion_date` date DEFAULT NULL,
+  `key_features` longtext NOT NULL,
+  `start_date` date DEFAULT NULL,
+  `target_audience` longtext NOT NULL,
+  `collaborators` longtext NOT NULL,
+  `lessons_learned` longtext NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `storyteller_project`
 --
 
-INSERT INTO `storyteller_project` (`id`, `title`, `description`, `image`, `github_link`, `live_demo`, `technologies_used`, `video`, `category`, `created_at`, `role`, `status`, `year`, `featured`) VALUES
-(2, 'Government Tracking website', 'The aim of this web was to try the oversee of the following:\r\n\r\ni) Tracking projects that th government ae working on\r\n\r\nii) Providing the accountability among governmnent officials\r\n\r\niii)user involvement in goverment works\r\n\r\niv) Providing Transparency in government works', 'project_images/Screenshot_2025-08-05_131400.png', 'https://github.com/Felixngwono/doverment--project.git', 'https://github.com/Felixngwono/FelloMarley.git', 'Python-Django', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0),
-(3, 'Personal website', 'This is a personal project that tells the story of my life—my roots, my journey, my struggles, and my dreams. It\'s more than just a portfolio—it\'s a digital reflection of who I am. Through it, I share my family background, my educational path, the projects I\'ve worked on, and the lessons I\'ve learned along the way. My goal is to inspire others and leave a digital legacy that speaks not just of what I do, but who I truly am.\"', 'project_images/Screenshot_2025-08-05_131142.png', 'https://github.com/Felixngwono/personal-website.git', 'https://github.com/Felixngwono/personal-website.git', 'Python-Django, tailwind css, js and html', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0),
-(4, 'loaning System', 'The Loaning System is a reliable platform designed to assist individuals in financial need by providing quick, secure, and accessible loan services. Whether you\'re seeking personal, emergency, or business support, our system allows you to request, track, and manage your loans with ease.', 'project_images/Screenshot_2025-08-05_132054.png', 'https://github.com/Felixngwono/Loaning-System', 'https://github.com/Felixngwono/Loaning-System', 'Python-Django, bootstrap css, js', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0),
-(5, 'Smoke Test Project', 'A project created by the smoke test to verify the project flow works.', '', 'https://github.com/example/smoke', 'https://example.com/smoke', 'Django, React, Tailwind', '', 'web', '2026-10-20 13:30:50.324126', 'Lead developer', 'building', 2026, 0);
+INSERT INTO `storyteller_project` (`id`, `title`, `description`, `image`, `github_link`, `live_demo`, `technologies_used`, `video`, `category`, `created_at`, `role`, `status`, `year`, `featured`, `approach`, `challenge`, `outcome`, `client`, `completion_date`, `key_features`, `start_date`, `target_audience`, `collaborators`, `lessons_learned`) VALUES
+(2, 'Government Tracking website', 'The aim of this web was to try the oversee of the following:\r\n\r\ni) Tracking projects that th government ae working on\r\n\r\nii) Providing the accountability among governmnent officials\r\n\r\niii)user involvement in goverment works\r\n\r\niv) Providing Transparency in government works', 'project_images/Screenshot_2025-08-05_131400.png', 'https://github.com/Felixngwono/doverment--project.git', 'https://github.com/Felixngwono/FelloMarley.git', 'Python-Django', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0, '', '', '', '', NULL, '', NULL, '', '', ''),
+(3, 'Personal website', 'This is a personal project that tells the story of my life—my roots, my journey, my struggles, and my dreams. It\'s more than just a portfolio—it\'s a digital reflection of who I am. Through it, I share my family background, my educational path, the projects I\'ve worked on, and the lessons I\'ve learned along the way. My goal is to inspire others and leave a digital legacy that speaks not just of what I do, but who I truly am.\"', 'project_images/Screenshot_2025-08-05_131142.png', 'https://github.com/Felixngwono/personal-website.git', 'https://github.com/Felixngwono/personal-website.git', 'Python-Django, tailwind css, js and html', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0, '', '', '', '', NULL, '', NULL, '', '', ''),
+(4, 'loaning System', 'The Loaning System is a reliable platform designed to assist individuals in financial need by providing quick, secure, and accessible loan services. Whether you\'re seeking personal, emergency, or business support, our system allows you to request, track, and manage your loans with ease.', 'project_images/Screenshot_2025-08-05_132054.png', 'https://github.com/Felixngwono/Loaning-System', 'https://github.com/Felixngwono/Loaning-System', 'Python-Django, bootstrap css, js', '', 'web', '2026-10-20 13:26:56.105831', NULL, 'building', NULL, 0, '', '', '', '', NULL, '', NULL, '', '', ''),
+(5, 'Smoke Test Project', 'A project created by the smoke test to verify the project flow works.', '', 'https://github.com/example/smoke', 'https://example.com/smoke', 'Django, React, Tailwind', '', 'web', '2026-10-20 13:30:50.324126', 'Lead developer', 'building', 2026, 0, '', '', '', '', NULL, '', NULL, '', '', '');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `storyteller_projectscreenshot`
+--
+
+CREATE TABLE `storyteller_projectscreenshot` (
+  `id` bigint(20) NOT NULL,
+  `image` varchar(100) NOT NULL,
+  `caption` varchar(255) NOT NULL,
+  `sort_order` int(10) UNSIGNED NOT NULL CHECK (`sort_order` >= 0),
+  `project_id` bigint(20) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- --------------------------------------------------------
 
@@ -1140,7 +1174,7 @@ INSERT INTO `storyteller_sibling` (`id`, `name`, `birthdate`, `occupation`, `sho
 (4, 'Kevin Odhiambo', '1990-06-07', 'Farming', 'small scale farming', 'small scale farming and also animal rearing', 'siblings/image_5.jpg', ''),
 (5, 'Winny Odhiambo', '1996-03-12', 'Business', 'working as a business girl in Kisumu', 'working as a business girl in Kisumu- Nyalenda', 'siblings/1f320bd56766414bba14f4fa36290b40.jpg', ''),
 (6, 'Francis Odhiambo', '1998-07-08', 'Student', 'Im a teacher by profession', 'A teacher by profession', 'siblings/bc4f9597d5a345fb919debbd4bbecced_bUCzfpB.jpg', ''),
-(7, 'Tonny Odhiambo', '1994-04-13', 'Engineer', 'Im a full stack software Developer', 'Im a full stack software Developer', 'siblings/person_2_XCk8YMl.jpg', ''),
+(7, 'Tonny Odhiambo', '1994-04-13', 'Engineer', 'Im a full stack software Developer', 'Im a full stack software Developer', 'siblings/IMG_20240124_132402.jpg', ''),
 (8, 'Nicole Atieno', '2016-03-25', 'Student', 'student at Ratta primary', 'student at Ratta primary', 'siblings/Buore.JPG', ''),
 (9, 'Caroline Awuor', '1985-08-02', 'Farming', 'Large scale Farming', 'large scale farming', 'siblings/category-1.jpg', '');
 
@@ -1555,6 +1589,13 @@ ALTER TABLE `storyteller_project`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `storyteller_projectscreenshot`
+--
+ALTER TABLE `storyteller_projectscreenshot`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `StoryTeller_projects_project_id_cda36e92_fk_StoryTell` (`project_id`);
+
+--
 -- Indexes for table `storyteller_sibling`
 --
 ALTER TABLE `storyteller_sibling`
@@ -1630,7 +1671,7 @@ ALTER TABLE `auth_group_permissions`
 -- AUTO_INCREMENT for table `auth_permission`
 --
 ALTER TABLE `auth_permission`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=161;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=165;
 
 --
 -- AUTO_INCREMENT for table `django_admin_log`
@@ -1642,13 +1683,13 @@ ALTER TABLE `django_admin_log`
 -- AUTO_INCREMENT for table `django_content_type`
 --
 ALTER TABLE `django_content_type`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=42;
 
 --
 -- AUTO_INCREMENT for table `django_migrations`
 --
 ALTER TABLE `django_migrations`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=81;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=84;
 
 --
 -- AUTO_INCREMENT for table `storyteller_activity`
@@ -1720,7 +1761,7 @@ ALTER TABLE `storyteller_faq`
 -- AUTO_INCREMENT for table `storyteller_imagegallery`
 --
 ALTER TABLE `storyteller_imagegallery`
-  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=27;
 
 --
 -- AUTO_INCREMENT for table `storyteller_job`
@@ -1781,6 +1822,12 @@ ALTER TABLE `storyteller_portfolioitem`
 --
 ALTER TABLE `storyteller_project`
   MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT for table `storyteller_projectscreenshot`
+--
+ALTER TABLE `storyteller_projectscreenshot`
+  MODIFY `id` bigint(20) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `storyteller_sibling`
@@ -1912,6 +1959,12 @@ ALTER TABLE `storyteller_notification`
 --
 ALTER TABLE `storyteller_portfolioitem`
   ADD CONSTRAINT `StoryTeller_portfoli_author_id_3bf72309_fk_StoryTell` FOREIGN KEY (`author_id`) REFERENCES `storyteller_myuser` (`id`);
+
+--
+-- Constraints for table `storyteller_projectscreenshot`
+--
+ALTER TABLE `storyteller_projectscreenshot`
+  ADD CONSTRAINT `StoryTeller_projects_project_id_cda36e92_fk_StoryTell` FOREIGN KEY (`project_id`) REFERENCES `storyteller_project` (`id`);
 
 --
 -- Constraints for table `storyteller_siblingimage`
