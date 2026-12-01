@@ -1,7 +1,7 @@
-﻿{
+{
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "manage.py": {
+    "FelloMarley/wsgi.py": {
       "excludeFiles": "{media/**,staticfiles/**,.kilo/**,.ruff_cache/**,**/__pycache__/**,**/*.pyc}"
     }
   }
