@@ -1298,12 +1298,14 @@ def signup(request):
 
     return render(request, 'signup.html', {'form': form})
 
+@login_required(login_url='login')
 def blog(request):
     """The editorial hub: browse, search, filter and manage every post."""
     context = blog_context(request)
     return render(request, 'blogpost.html', context)
 
 
+@login_required(login_url='login')
 def blog_details(request, pk):
     """A single post with its reading meta, related stories and share tools."""
     detailedblog = get_object_or_404(BlogPost, id=pk)
@@ -1384,10 +1386,12 @@ def delete_blog(request, pk):
     context = {'b': b, 'form': form}
     return render(request, 'deleteblog.html', context)
 
+@login_required(login_url='login')
 def Portfolio(request):
     context = portfolio_context()
     return render(request, 'portfoliopost.html', context)
 
+@login_required(login_url='login')
 def portfolio_details(request,pk):
     detailedportfolio=get_object_or_404(PortfolioItem, id=pk)
     context = portfolio_context()
@@ -1456,13 +1460,28 @@ def ContactusPage(request):
     context={'form':form}
     return render(request, 'contact_us.html',context)
 
+@login_required(login_url='login')
 def eventsItem(request):
     context = events_context()
     return render(request, 'events.html', context)
 
-def event_details(request,pk):
-    """Legacy route: renders the same rich event page as ``event_detail``."""
-    return event_detail(request, pk)
+@login_required(login_url='login')
+def event_detail(request,pk):
+    detailed_event = get_object_or_404(Event, id=pk)
+    context = events_context()
+    enriched = next(
+        (item for item in context['events'] if item.pk == detailed_event.pk),
+        detailed_event,
+    )
+    context['detailed_event'] = enriched
+    related = [
+        item for item in context['events']
+        if item.pk != detailed_event.pk and item.category_id == enriched.category_id
+    ]
+    if not related:
+        related = [item for item in context['events'] if item.pk != detailed_event.pk]
+    context['related_events'] = related[:3]
+    return render(request, 'event_detail.html', context)
 
 @owner_required
 def add_event(request):
@@ -1476,6 +1495,7 @@ def add_event(request):
 
     return render(request, 'event_upload.html', context)
 
+@login_required(login_url='login')
 def event_category_list(request):
 
     form = EventCategoryForm()
@@ -1487,11 +1507,13 @@ def event_category_list(request):
     context={'form':form}
     return render(request, 'event_category_list.html', context)
 
+@login_required(login_url='login')
 def event_category_detail(request, category_id):
     category = get_object_or_404(EventCategory, id=category_id)
 
     return render(request, 'event_category_detail.html', {'category': category})
 
+@login_required(login_url='login')
 def event_location_list(request):
     form = eventlocationForm()
     if request.method=='POST':
@@ -1502,6 +1524,7 @@ def event_location_list(request):
     context={'form':form}
     return render(request, 'event_location_list.html', context)
 
+@login_required(login_url='login')
 def event_location_detail(request, location_id):
     location = get_object_or_404(EventLocation, id=location_id)
     return render(request, 'event_location_detail.html', {'location': location})
@@ -1533,6 +1556,7 @@ def delete_event(request,pk):
     context={'form':form}
     return render(request, 'delete_event.html', context)
 
+@login_required(login_url='login')
 def about(request):
     """Full biography page, fed from the database wherever possible."""
     now = timezone.now()
@@ -1572,6 +1596,7 @@ def gallery_stats():
     }
 
 
+@login_required(login_url='login')
 def gallery_view(request):
     """The media library: every image and video, with search and filters."""
     media_items = list(ImageGallery.objects.all())
@@ -1884,6 +1909,7 @@ def add_picture(request, sibling_id):
     return render(request, 'ours.html',context)
 
 
+@login_required(login_url='login')
 def education_journey(request):
     # Fetch all education levels
     education_levels = EducationLevel.objects.all()
@@ -2770,6 +2796,7 @@ def activity_detail(request, activity_id):
 
     return render(request, 'activity_detail.html', context)
 
+@login_required(login_url='login')
 def event_detail(request, event_id):
     event = get_object_or_404(Event, id=event_id)
     context = events_context()
@@ -2787,6 +2814,11 @@ def event_detail(request, event_id):
             item for item in context['events'] if item.pk != event.pk
         ][:3]
     return render(request, 'event_detail.html', context)
+
+# Alias for backward compatibility with URLs
+@login_required(login_url='login')
+def event_details(request, pk):
+    return event_detail(request, pk)
 
 @login_required(login_url='login')
 def contact_details(request, contact_id):
@@ -2901,6 +2933,7 @@ def skills_context(request=None):
     }
 
 
+@login_required(login_url='login')
 def skills_view(request):
     context = skills_context(request)
     return render(request, 'skills.html', context)
@@ -3029,6 +3062,7 @@ def certifications_context(request=None):
     }
 
 
+@login_required(login_url='login')
 def certification_list(request):
     context = certifications_context(request)
     return render(request, 'certification_list.html', context)
@@ -3228,12 +3262,14 @@ def projects_context(request=None):
 
 
 # Display all projects
+@login_required(login_url='login')
 def projects_list(request):
     context = projects_context(request)
     return render(request, 'projects_list.html', context)
 
 
 # View project details
+@login_required(login_url='login')
 def project_detail(request, project_id):
     project = get_object_or_404(Project, id=project_id)
 
@@ -3680,6 +3716,7 @@ def send_event_response(request, event_id):
 
     return render(request, "admin_event_view.html", {"event": eventing})
 
+@login_required(login_url='login')
 def testimonials_list(request):
     context = testimonials_context()
     return render(request, 'testimonials_list.html', context)

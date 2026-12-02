@@ -7,7 +7,7 @@
 
 {% include "sidebar.html" %}
 
-<div class="flex flex-col sm:ml-64 min-h-screen bg-slate-100">
+<div class="flex flex-col sm:ml-64 min-h-screen bg-slate-50">
 
     <main class="flex-1 pt-20 p-4 sm:p-6 lg:p-8">
 
@@ -31,7 +31,7 @@
 
         <!-- ================= HERO ================= -->
 
-        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-2xl p-6 sm:p-10">
+        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-2xl p-6 sm:p-10 mb-8">
 
             <div class="absolute inset-0 opacity-[0.07]"
                  style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px;"></div>
@@ -74,59 +74,78 @@
 
         <!-- ================= STATS ================= -->
 
-        <section class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <section class="mb-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
 
-            <div class="bg-white rounded-3xl shadow-md p-5">
-                <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
-                    <i class="fa-solid fa-photo-film"></i>
-                </span>
-                <p class="mt-4 text-2xl font-black text-slate-800">{{ total_media }}</p>
-                <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Media files</p>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <i class="fa-solid fa-photo-film"></i>
+                    </span>
+                    <div>
+                        <p class="text-2xl font-black text-slate-800">{{ total_media }}</p>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Media files</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="bg-white rounded-3xl shadow-md p-5">
-                <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
-                    <i class="fa-regular fa-image"></i>
-                </span>
-                <p class="mt-4 text-2xl font-black text-slate-800">{{ total_images }}</p>
-                <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Images</p>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i class="fa-regular fa-image"></i>
+                    </span>
+                    <div>
+                        <p class="text-2xl font-black text-slate-800">{{ total_images }}</p>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Images</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="bg-white rounded-3xl shadow-md p-5">
-                <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
-                    <i class="fa-solid fa-film"></i>
-                </span>
-                <p class="mt-4 text-2xl font-black text-slate-800">{{ total_videos }}</p>
-                <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Videos</p>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                        <i class="fa-solid fa-film"></i>
+                    </span>
+                    <div>
+                        <p class="text-2xl font-black text-slate-800">{{ total_videos }}</p>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Videos</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="bg-white rounded-3xl shadow-md p-5">
-                <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
-                    <i class="fa-solid fa-eye"></i>
-                </span>
-                <p class="mt-4 text-2xl font-black text-slate-800">{{ images|length }}</p>
-                <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Shown</p>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 hover:shadow-md transition-shadow">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i class="fa-solid fa-eye"></i>
+                    </span>
+                    <div>
+                        <p class="text-2xl font-black text-slate-800">{{ images|length }}</p>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 mt-1">Shown</p>
+                    </div>
+                </div>
             </div>
 
         </section>
 
         <!-- ================= FILTERS ================= -->
 
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-5 sm:p-6">
+        <section class="mb-8 bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-6">
 
             <form method="GET" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
 
                 <div class="xl:col-span-2">
-                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400" for="gallery-search">Search</label>
-                    <input type="search" name="q" id="gallery-search" value="{{ gallery_query }}"
-                           placeholder="Title or caption"
-                           class="w-full mt-1.5 px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm">
+                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-1" for="gallery-search">Search</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="search" name="q" id="gallery-search" value="{{ gallery_query }}"
+                               placeholder="Search by title or caption"
+                               class="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm transition">
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400" for="gallery-type">Type</label>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-1" for="gallery-type">Type</label>
                     <select name="type" id="gallery-type"
-                            class="w-full mt-1.5 px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm">
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm appearance-none cursor-pointer">
                         <option value="">All media</option>
                         <option value="image" {% if gallery_type == 'image' %}selected{% endif %}>Images ({{ total_images }})</option>
                         <option value="video" {% if gallery_type == 'video' %}selected{% endif %}>Videos ({{ total_videos }})</option>
@@ -134,28 +153,27 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400" for="gallery-sort">Sort</label>
+                    <label class="block text-xs font-bold uppercase tracking-widest text-slate-400 mb-1" for="gallery-sort">Sort</label>
                     <select name="sort" id="gallery-sort"
-                            class="w-full mt-1.5 px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm">
+                            class="w-full px-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:ring-2 focus:ring-blue-500 text-sm appearance-none cursor-pointer">
                         {% for value, label in gallery_sort_options %}
                         <option value="{{ value }}" {% if gallery_sort == value %}selected{% endif %}>{{ label }}</option>
                         {% endfor %}
                     </select>
                 </div>
 
-                <div class="sm:col-span-2 xl:col-span-4 flex items-center gap-3 flex-wrap pt-1">
-
+                <div class="sm:col-span-2 xl:col-span-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 flex-wrap pt-1">
                     <button type="submit"
-                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-500 transition">
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-500 transition w-full sm:w-auto">
                         <i class="fa-solid fa-filter"></i> Apply filters
                     </button>
 
                     <a href="{% url 'gallery' %}"
-                       class="px-5 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-bold hover:bg-slate-200 transition">
+                       class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-slate-100 text-slate-600 text-sm font-bold hover:bg-slate-200 transition text-center">
                         Reset
                     </a>
 
-                    <span class="text-xs font-semibold text-slate-400">
+                    <span class="text-xs font-semibold text-slate-400 sm:ml-auto mt-2 sm:mt-0">
                         {{ images|length }} of {{ total_media }} file{{ total_media|pluralize }} shown
                     </span>
 
@@ -167,55 +185,90 @@
 
         <!-- ================= GRID ================= -->
 
-        <section class="mt-6">
+        <section class="mb-12">
 
             {% if images %}
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+                 style="grid-auto-rows: 1fr;"
+                 role="list"
+                 aria-label="Media gallery">
 
                 {% for media in images %}
 
-                <article class="bg-white rounded-3xl shadow-md overflow-hidden hover:shadow-xl transition flex flex-col">
+                <article class="group relative bg-white rounded-2xl border border-slate-100 overflow-hidden
+                              hover:border-blue-200 hover:shadow-[0_0_0_1px_theme(colors.blue.500),0_20px_40px_-12px_rgba(0,0,0,0.1)] transition-all duration-300
+                              flex flex-col"
+                         role="listitem"
+                         tabindex="0"
+                         data-index="{{ forloop.counter0 }}"
+                         data-title="{{ media.title|escapejs }}"
+                         data-caption="{{ media.caption|escapejs }}"
+                         data-type="{{ media.media_type }}"
+                         data-src="{% if media.video %}{{ media.video.url }}{% elif media.image %}{{ media.image.url }}{% endif %}">
 
                     <!-- PREVIEW -->
-
-                    <div class="relative group flex h-64 items-center justify-center overflow-hidden bg-[#202124]">
+                    <div class="relative aspect-[4/3] overflow-hidden bg-slate-100 flex items-center justify-center">
 
                         {% if media.video %}
                         <video src="{{ media.video.url }}" muted playsinline preload="metadata"
-                               class="h-full w-full object-contain"></video>
-                        <span class="absolute inset-0 flex items-center justify-center pointer-events-none">
-                            <span class="w-12 h-12 rounded-full bg-black/60 text-white flex items-center justify-center">
-                                <i class="fa-solid fa-play"></i>
+                               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"></video>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <span class="w-14 h-14 rounded-full bg-black/60 text-white flex items-center justify-center backdrop-blur-sm
+                                        group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-play text-xl"></i>
                             </span>
+                        </div>
+                        <span class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg bg-rose-500/90 text-white">
+                            Video
                         </span>
                         {% elif media.image %}
                         <img src="{{ media.image.url }}" alt="{{ media.title }}" loading="lazy"
-                             class="h-full w-full object-contain p-2 transition duration-300 group-hover:scale-[1.02]">
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg bg-blue-600/90 text-white">
+                            Image
+                        </span>
                         {% else %}
-                        <span class="flex h-full w-full items-center justify-center text-slate-300">
-                            <i class="fa-solid fa-file-circle-question text-3xl"></i>
+                        <div class="flex flex-col items-center justify-center text-slate-400 p-4">
+                            <i class="fa-solid fa-file-circle-question text-4xl"></i>
+                            <span class="mt-2 text-xs">No file</span>
+                        </div>
+                        <span class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg bg-slate-500/90 text-white">
+                            No file
                         </span>
                         {% endif %}
 
-                        <span class="absolute top-3 left-3 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-lg
-                            {% if media.video %}bg-rose-500/90 text-white{% elif media.image %}bg-blue-600/90 text-white{% else %}bg-slate-700/90 text-white{% endif %}">
-                            {% if media.video %}Video{% elif media.image %}Image{% else %}No file{% endif %}
-                        </span>
+                        <!-- Overlay on hover -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+                            <div class="w-full flex items-center justify-between">
+                                <div class="text-left">
+                                    <h3 class="font-semibold text-white truncate max-w-[80%]">{{ media.title }}</h3>
+                                    {% if media.caption %}
+                                    <p class="text-xs text-slate-200 truncate max-w-[80%] mt-0.5">{{ media.caption }}</p>
+                                    {% endif %}
+                                </div>
+                                <button type="button"
+                                        onclick="openViewer({{ forloop.counter0 }})"
+                                        class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center backdrop-blur-sm
+                                               transform group-hover:scale-105 transition-transform duration-200"
+                                        aria-label="View {{ media.title }} full screen">
+                                    <i class="fa-solid fa-expand text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
 
                     </div>
 
                     <!-- DETAILS -->
+                    <div class="p-4 flex-1 flex flex-col min-h-0">
 
-                    <div class="p-5 flex-1 flex flex-col">
-
-                        <h2 class="text-lg font-black text-slate-800 leading-snug">{{ media.title }}</h2>
+                        <h2 class="font-semibold text-slate-900 leading-snug truncate">{{ media.title }}</h2>
 
                         {% if media.caption %}
-                        <p class="mt-2 text-sm text-slate-500 leading-relaxed line-clamp-2">{{ media.caption }}</p>
+                        <p class="mt-1.5 text-sm text-slate-500 leading-relaxed line-clamp-2">{{ media.caption }}</p>
                         {% endif %}
 
-                        <div class="mt-3 flex items-center gap-3 text-[11px] text-slate-400 flex-wrap">
+                        <div class="mt-2.5 flex items-center gap-3 text-[11px] text-slate-400 flex-wrap">
                             {% if media.created_at %}
                             <span class="inline-flex items-center gap-1.5">
                                 <i class="fa-regular fa-calendar"></i>
@@ -235,24 +288,23 @@
                             {% endif %}
                         </div>
 
-                        <div class="mt-auto pt-5 flex items-center gap-2 border-t border-slate-100 mt-5">
+                        <div class="mt-auto pt-4 flex items-center gap-2 border-t border-slate-100">
 
                             {% if media.video or media.image %}
                             <button type="button" onclick="openViewer({{ forloop.counter0 }})"
-                                    class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 transition">
+                                    class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200 transition flex-1 justify-center">
                                 <i class="fa-solid fa-expand text-[10px]"></i> View
                             </button>
                             {% endif %}
 
                             {% if request.user.is_superuser %}
-
                             <a href="{% url 'update_image' media.pk %}"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-bold hover:bg-indigo-100 transition">
+                               class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-semibold hover:bg-indigo-100 transition flex-1 justify-center">
                                 <i class="fa-solid fa-pen text-[10px]"></i> Edit
                             </a>
 
                             <a href="{% url 'delete_image' media.pk %}"
-                               class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100 transition">
+                               class="inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-rose-50 text-rose-700 text-xs font-semibold hover:bg-rose-100 transition flex-1 justify-center">
                                 <i class="fa-solid fa-trash text-[10px]"></i> Delete
                             </a>
                             {% endif %}
@@ -269,11 +321,11 @@
 
             {% else %}
 
-            <div class="bg-white rounded-3xl shadow-md p-12 text-center">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-12 text-center">
                 <span class="w-14 h-14 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                     <i class="fa-solid fa-images text-xl"></i>
                 </span>
-                <p class="mt-4 font-bold text-slate-700">Nothing here yet</p>
+                <p class="mt-4 font-bold text-slate-800">Nothing here yet</p>
                 <p class="text-sm text-slate-400 mt-1">
                     {% if gallery_filters_active %}
                         Clear the filters and try again.
@@ -283,10 +335,12 @@
                         No media has been added yet.
                     {% endif %}
                 </p>
-                {% if request.user.is_superuser %}<a href="{% url 'add_image' %}"
+                {% if request.user.is_superuser %}
+                <a href="{% url 'add_image' %}"
                    class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold hover:bg-blue-500 transition">
                     <i class="fa-solid fa-cloud-arrow-up"></i> Upload media
-                </a>{% endif %}
+                </a>
+                {% endif %}
             </div>
 
             {% endif %}
@@ -295,44 +349,88 @@
 
     </main>
 
-    <!-- ================= FULLSCREEN VIEWER ================= -->
+    <!-- ================= FULLSCREEN VIEWER (Google Photos / Apple Photos Style) ================= -->
 
-    <div id="viewer" role="dialog" aria-modal="true" aria-label="Media viewer" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-[#202124] p-4 sm:p-8">
+    <div id="viewer"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Media viewer"
+         class="hidden fixed inset-0 z-[70] bg-black">
 
+        <!-- Close button -->
         <button type="button" onclick="closeViewer()"
-                aria-label="Close viewer" class="absolute right-4 top-3 z-50 flex h-11 w-11 items-center justify-center rounded-full text-3xl text-white/80 hover:bg-white/10 hover:text-white sm:right-6 sm:top-5">&times;</button>
+                aria-label="Close viewer"
+                class="absolute right-4 top-4 z-50 flex h-12 w-12 items-center justify-center rounded-full text-xl text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
 
+        <!-- Navigation arrows -->
         <button type="button" onclick="previousMedia()"
-                aria-label="Previous media" class="absolute left-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-2xl text-white hover:bg-black/60 sm:left-6">&#10094;</button>
+                aria-label="Previous media"
+                class="absolute left-2 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-xl text-white/80 hover:text-white transition-colors sm:left-6 -translate-y-1/2 top-1/2">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
 
-        <div class="w-full max-w-7xl px-10 text-center">
+        <button type="button" onclick="nextMedia()"
+                aria-label="Next media"
+                class="absolute right-2 z-20 flex h-14 w-14 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 text-xl text-white/80 hover:text-white transition-colors sm:right-6 -translate-y-1/2 top-1/2">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
 
-            <img id="viewerImage" alt="" class="hidden mx-auto max-h-[calc(100vh-12rem)] max-w-full object-contain">
+        <!-- Media container - fills screen, centers content -->
+        <div class="w-full h-full flex items-center justify-center relative px-4 sm:px-8">
 
-            <video id="viewerVideo" controls playsinline class="hidden mx-auto max-h-[calc(100vh-12rem)] max-w-full object-contain"></video>
+            <!-- Image -->
+            <img id="viewerImage"
+                 alt=""
+                 class="hidden max-h-[90vh] max-w-full object-contain"
+                 style="animation: fadeIn 0.2s ease-out;">
 
-            <h2 id="viewerTitle" class="mt-4 text-lg font-semibold text-white"></h2>
+            <!-- Video -->
+            <video id="viewerVideo"
+                   controls
+                   playsinline
+                   class="hidden max-h-[90vh] max-w-full object-contain"
+                   style="animation: fadeIn 0.2s ease-out;">
+            </video>
 
-            <p id="viewerCaption" class="mt-1 text-sm text-slate-400"></p>
+            <!-- Info overlay at bottom of media -->
+            <div id="viewerInfo"
+                 class="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-6
+                        bg-gradient-to-t from-black/90 via-black/40 to-transparent
+                        pointer-events-none"
+                 style="animation: slideUp 0.3s ease-out;">
+                <div class="max-w-4xl mx-auto text-center sm:text-left">
+                    <h2 id="viewerTitle" class="text-lg sm:text-xl font-semibold text-white truncate"></h2>
+                    <p id="viewerCaption" class="mt-1 text-sm text-white/70 truncate"></p>
+                </div>
+            </div>
 
-            <div class="flex justify-center gap-4 mt-6">
-
+            <!-- Action buttons at bottom -->
+            <div class="absolute bottom-0 left-0 right-0 px-4 sm:px-8 pb-4 flex flex-col sm:flex-row items-center justify-center gap-3 pointer-events-auto"
+                 style="animation: slideUp 0.3s ease-out 0.1s both;">
                 <button type="button" onclick="downloadMedia()"
-                        class="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20">
-                    <i class="fa-solid fa-download mr-2"></i> Download
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors backdrop-blur-sm">
+                    <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">Download</span>
                 </button>
 
                 <button type="button" onclick="toggleSlideshow()" id="slideButton"
-                        class="rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/20">
-                    <i class="fa-solid fa-play mr-2"></i> Slideshow
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors backdrop-blur-sm">
+                    <i class="fa-solid fa-play"></i> <span class="hidden sm:inline">Slideshow</span>
                 </button>
 
+                <button type="button" onclick="shareMedia()"
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-colors backdrop-blur-sm">
+                    <i class="fa-solid fa-share-nodes"></i> <span class="hidden sm:inline">Share</span>
+                </button>
             </div>
 
         </div>
 
-        <button type="button" onclick="nextMedia()"
-                aria-label="Next media" class="absolute right-2 z-10 flex h-12 w-12 items-center justify-center rounded-full bg-black/35 text-2xl text-white hover:bg-black/60 sm:right-6">&#10095;</button>
+        <!-- Counter -->
+        <div class="absolute bottom-16 left-1/2 -translate-x-1/2 text-xs text-white/50 font-mono" id="viewerCounter">
+            1 / 1
+        </div>
 
     </div>
 
@@ -340,8 +438,54 @@
 
 </div>
 
-<script>
+<style>
+    @keyframes fadeIn {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes slideUp {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 
+    /* Masonry-like grid using CSS grid */
+    @media (min-width: 1024px) {
+        .grid[style*="grid-auto-rows"] > article:nth-child(4n+1) { grid-row: span 1; }
+        .grid[style*="grid-auto-rows"] > article:nth-child(4n+2) { grid-row: span 1; }
+        .grid[style*="grid-auto-rows"] > article:nth-child(4n+3) { grid-row: span 1; }
+        .grid[style*="grid-auto-rows"] > article:nth-child(4n+4) { grid-row: span 1; }
+    }
+
+    /* Focus visible for keyboard navigation */
+    article:focus-visible {
+        outline: 2px solid #3b82f6;
+        outline-offset: 2px;
+        border-color: #3b82f6;
+    }
+
+    /* Video placeholder styling */
+    video::-webkit-media-controls-panel {
+        background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f1f1; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+    /* Viewer animations */
+    #viewer.show { animation: fadeIn 0.15s ease-out; }
+    #viewer.hide { animation: fadeOut 0.15s ease-in; }
+    @keyframes fadeOut { to { opacity: 0; } }
+
+    /* Loading state */
+    #viewerImage.loading, #viewerVideo.loading {
+        opacity: 0.5;
+    }
+</style>
+
+<script>
 const mediaItems = [
 {% for media in images %}
 {
@@ -359,6 +503,7 @@ let slideshow = null;
 const viewer = document.getElementById("viewer");
 const viewerImage = document.getElementById("viewerImage");
 const viewerVideo = document.getElementById("viewerVideo");
+const viewerCounter = document.getElementById("viewerCounter");
 
 function openViewer(index) {
     const media = mediaItems[index];
@@ -366,7 +511,9 @@ function openViewer(index) {
     currentIndex = index;
     showMedia();
     viewer.classList.remove("hidden");
+    viewer.classList.add("show");
     document.body.classList.add("overflow-hidden");
+    updateCounter();
 }
 
 function showMedia() {
@@ -375,23 +522,36 @@ function showMedia() {
     document.getElementById("viewerTitle").textContent = media.title;
     document.getElementById("viewerCaption").textContent = media.caption;
 
-    viewerImage.classList.add("hidden");
-    viewerVideo.classList.add("hidden");
+    viewerImage.classList.add("hidden", "loading");
+    viewerVideo.classList.add("hidden", "loading");
     viewerVideo.pause();
+    viewerVideo.removeAttribute("src");
 
     if (media.type === "video") {
         viewerVideo.src = media.src;
         viewerVideo.classList.remove("hidden");
+        viewerVideo.addEventListener("loadeddata", () => viewerVideo.classList.remove("loading"), { once: true });
     } else {
         viewerImage.src = media.src;
         viewerImage.alt = media.title || "Gallery image";
         viewerImage.classList.remove("hidden");
+        viewerImage.onload = () => viewerImage.classList.remove("loading");
+    }
+    updateCounter();
+}
+
+function updateCounter() {
+    if (viewerCounter) {
+        viewerCounter.textContent = `${currentIndex + 1} / ${mediaItems.length}`;
     }
 }
 
 function closeViewer() {
     viewer.classList.add("hidden");
+    viewer.classList.remove("show");
     viewerVideo.pause();
+    viewerVideo.removeAttribute("src");
+    viewerImage.removeAttribute("src");
     document.body.classList.remove("overflow-hidden");
     stopSlideshow();
 }
@@ -410,8 +570,27 @@ function downloadMedia() {
     const media = mediaItems[currentIndex];
     const link = document.createElement("a");
     link.href = media.src;
-    link.download = media.title;
+    link.download = media.title || "media";
     link.click();
+}
+
+function shareMedia() {
+    const media = mediaItems[currentIndex];
+    if (navigator.share) {
+        navigator.share({
+            title: media.title,
+            text: media.caption,
+            url: window.location.origin + media.src
+        }).catch(() => {});
+    } else {
+        navigator.clipboard.writeText(window.location.origin + media.src);
+        // Simple toast notification
+        const toast = document.createElement('div');
+        toast.textContent = 'Link copied!';
+        toast.className = 'fixed bottom-4 right-4 bg-slate-800 text-white px-4 py-2 rounded-lg shadow-lg z-50 animate-slideUp';
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 2000);
+    }
 }
 
 function toggleSlideshow() {
@@ -424,22 +603,68 @@ function toggleSlideshow() {
 
 function startSlideshow() {
     slideshow = setInterval(nextMedia, 4000);
-    document.getElementById("slideButton").innerHTML = '<i class="fa-solid fa-stop mr-2"></i> Stop';
+    const btn = document.getElementById("slideButton");
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-stop mr-2"></i> Stop';
 }
 
 function stopSlideshow() {
     clearInterval(slideshow);
     slideshow = null;
-    document.getElementById("slideButton").innerHTML = '<i class="fa-solid fa-play mr-2"></i> Slideshow';
+    const btn = document.getElementById("slideButton");
+    if (btn) btn.innerHTML = '<i class="fa-solid fa-play mr-2"></i> Slideshow';
 }
 
+/* Keyboard navigation */
 document.addEventListener("keydown", function (event) {
     if (viewer.classList.contains("hidden")) return;
     if (event.key === "ArrowRight") nextMedia();
     if (event.key === "ArrowLeft") previousMedia();
     if (event.key === "Escape") closeViewer();
+    if (event.key === " " || event.key === "Space") {
+        event.preventDefault();
+        toggleSlideshow();
+    }
 });
 
+/* Click outside to close */
+viewer.addEventListener("click", function (e) {
+    if (e.target === viewer) closeViewer();
+});
+
+/* Click on grid items to open viewer */
+document.querySelectorAll('article[data-index]').forEach(article => {
+    article.addEventListener('click', function() {
+        const index = parseInt(this.dataset.index, 10);
+        openViewer(index);
+    });
+    article.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            const index = parseInt(this.dataset.index, 10);
+            openViewer(index);
+        }
+    });
+});
+
+/* Preload adjacent images for smoother navigation */
+function preloadAdjacent() {
+    const nextIdx = (currentIndex + 1) % mediaItems.length;
+    const prevIdx = (currentIndex - 1 + mediaItems.length) % mediaItems.length;
+    [nextIdx, prevIdx].forEach(idx => {
+        const media = mediaItems[idx];
+        if (media && media.type === "image" && media.src) {
+            const img = new Image();
+            img.src = media.src;
+        }
+    });
+}
+
+/* Preload on viewer open */
+const originalShowMedia = showMedia;
+showMedia = function() {
+    originalShowMedia();
+    preloadAdjacent();
+};
 </script>
 
 {% endblock %}
