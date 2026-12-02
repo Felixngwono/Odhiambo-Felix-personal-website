@@ -3,6 +3,7 @@ from datetime import date
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import AbstractUser
 from django.db import models
+from cloudinary_storage.storage import RawMediaCloudinaryStorage, VideoMediaCloudinaryStorage
 from django.utils import timezone
 
 
@@ -144,7 +145,7 @@ class BlogPost(models.Model):
     created_at= models.DateTimeField(auto_now_add=True)
     updated_at= models.DateTimeField(auto_now=True)
     image=models.ImageField(upload_to='blog_images/', blank=True, null=True)
-    video = models.FileField(upload_to='blog_videos/', blank=True, null=True)  # Optional
+    video = models.FileField(upload_to='blog_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())  # Optional
 
     class Meta:
         ordering= ['-updated_at']
@@ -186,7 +187,7 @@ class PortfolioItem(models.Model):
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='other')
     author = models.ForeignKey(MyUser, on_delete=models.CASCADE, null=True)
     technology = models.CharField(max_length=2445, help_text="Comma-separated (e.g., Python, Django, React)" ,null=True)
-    video = models.FileField(upload_to='portfolio_videos/', blank=True, null=True)  # Optional
+    video = models.FileField(upload_to='portfolio_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())  # Optional
     image=models.ImageField(upload_to='portfolio_images/', blank=True, null=True)
     live_url = models.URLField(blank=True, null=True, help_text="Link to the live work, for example the hosted site.")
     date_created=models.DateTimeField(auto_now_add=True, blank=True, null=True)
@@ -221,7 +222,7 @@ class Event(models.Model):
     guests = models.CharField(max_length=255, blank=True, help_text="Guests attending this event.")
     category = models.ForeignKey(EventCategory, on_delete=models.SET_NULL, null=True, related_name="events")
     location = models.ForeignKey(EventLocation, on_delete=models.SET_NULL, null=True, related_name="events")
-    video = models.FileField(upload_to='events_videos/', blank=True, null=True)  # Optional
+    video = models.FileField(upload_to='events_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())  # Optional
 
     class Meta:
         ordering= ['-start_date']
@@ -236,7 +237,7 @@ class Sibling(models.Model):
     short_description = models.TextField()
     full_description = models.TextField()
     profile_picture = models.ImageField(upload_to='siblings/', blank=True, null=True)
-    video = models.FileField(upload_to='galery_videos/', blank=True, null=True)
+    video = models.FileField(upload_to='galery_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())
 
     def __str__(self):
         return self.name
@@ -251,7 +252,7 @@ class SiblingImage(models.Model):
     image = models.ImageField(upload_to='sibling_images/')
     description = models.CharField(max_length=255, blank=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
-    video = models.FileField(upload_to='my_videos/', blank=True, null=True)  # Optional
+    video = models.FileField(upload_to='my_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())  # Optional
 
     def __str__(self):
         return f"Image for {self.sibling.name}"
@@ -264,7 +265,7 @@ class EducationLevel(models.Model):
     description = models.TextField()  # Description of the education level
     Year=models.CharField(max_length=10, blank=True, null=True)
     Grade=models.CharField(max_length=20, blank=True, null=True)
-    pdf_proof = models.FileField(upload_to='education_proofs/', null=True, blank=True)  # The PDF proof file
+    pdf_proof = models.FileField(upload_to='education_proofs/', null=True, blank=True, storage=RawMediaCloudinaryStorage())  # The PDF proof file
     date = models.DateTimeField(auto_now_add=True, null=True)
 
     class Meta:
@@ -586,7 +587,7 @@ class Support(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
     user = models.ForeignKey(MyUser, on_delete=models.CASCADE, related_name="supports")
     assignee = models.ForeignKey(MyUser, on_delete=models.SET_NULL, related_name="assigned_supports", null=True, blank=True)
-    attachment = models.FileField(upload_to='support_attachments/', null=True, blank=True)
+    attachment = models.FileField(upload_to='support_attachments/', null=True, blank=True, storage=RawMediaCloudinaryStorage())
     resolution_notes=models.CharField(max_length=100,choices=note,null=True)
 
     def __str__(self):
@@ -601,7 +602,7 @@ class Support(models.Model):
 class ImageGallery(models.Model):
     title = models.CharField(max_length=255)
     image = models.ImageField(upload_to='gallery_images/', blank=True, null=True)
-    video = models.FileField(upload_to='gallery_videos/', blank=True, null=True)
+    video = models.FileField(upload_to='gallery_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())
     caption = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True, blank=True, null=True)
 
@@ -659,7 +660,7 @@ class Project(models.Model):
     github_link = models.URLField(blank=True, null=True)  # Optional GitHub link
     live_demo = models.URLField(blank=True, null=True)  # Optional demo link
     technologies_used = models.CharField(max_length=255, blank=True, null=True)  # e.g., "Django, React, Tailwind"
-    video = models.FileField(upload_to='project_videos/', blank=True, null=True)  # Optional
+    video = models.FileField(upload_to='project_videos/', blank=True, null=True, storage=VideoMediaCloudinaryStorage())  # Optional
     category = models.CharField(max_length=20, choices=CATEGORY_CHOICES, default='web')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='building')
     role = models.CharField(max_length=150, blank=True, null=True)
@@ -722,7 +723,7 @@ class Certification(models.Model):
     issuing_organization = models.CharField(max_length=255)
     date_issued = models.DateField()
     credential_url = models.URLField(blank=True, null=True)
-    certificate_pdf = models.FileField(upload_to='certificates/', blank=True, null=True)
+    certificate_pdf = models.FileField(upload_to='certificates/', blank=True, null=True, storage=RawMediaCloudinaryStorage())
     certificate_image=models.FileField(upload_to='certificate_images', blank=True, null=True)
     credential_id = models.CharField(max_length=100, blank=True, null=True)
     level = models.CharField(max_length=20, choices=[
@@ -908,7 +909,7 @@ class Volunteer(models.Model):
     phone = models.CharField(max_length=15, blank=True, null=True)
     availability = models.CharField(max_length=255, blank=True, null=True)  # e.g., "Weekends only"
     skills = models.TextField(blank=True, null=True)
-    resume = models.FileField(upload_to='resumes/', blank=True, null=True)
+    resume = models.FileField(upload_to='resumes/', blank=True, null=True, storage=RawMediaCloudinaryStorage())
     reason = models.TextField(blank=True, null=True)
     joined_at = models.DateTimeField(auto_now_add=True)
     area = models.CharField(max_length=20, choices=AREA_CHOICES, default='community')
@@ -1056,8 +1057,8 @@ class JobApplication(models.Model):
     applicant_name=models.CharField(max_length=100,null=True)
     job = models.ForeignKey(Job, on_delete=models.CASCADE, related_name="applications")  # The job the user applied for
     applicant = models.ForeignKey(MyUser, on_delete=models.CASCADE, related_name="applications",null=True)  # The applicant applying for the job
-    resume = models.FileField(upload_to='job_applications/resumes/', null=True, blank=True)  # Applicant's resume
-    cover_letter = models.FileField(upload_to="Applicant's cover letter",null=True, blank=True)  # Applicant's cover letter
+    resume = models.FileField(upload_to='job_applications/resumes/', null=True, blank=True, storage=RawMediaCloudinaryStorage())  # Applicant's resume
+    cover_letter = models.FileField(upload_to="Applicant's cover letter",null=True, blank=True, storage=RawMediaCloudinaryStorage())  # Applicant's cover letter
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='under_review')  # Current status of the application
     applied_at = models.DateTimeField(auto_now_add=True)  # Timestamp when the application was made
     updated_at = models.DateTimeField(auto_now=True)  # Timestamp for the last update on the application
