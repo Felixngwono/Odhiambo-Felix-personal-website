@@ -1,3 +1,4 @@
+
 {% extends "header.html" %}
 {% load static %}
 
@@ -9,1123 +10,1832 @@
 
 <style>
     [x-cloak] { display: none !important; }
+
+    html { scroll-behavior: smooth; }
+
+    .life-timeline {
+        position: relative;
+    }
+
+    .life-timeline::before {
+        content: "";
+        position: absolute;
+        left: 17px;
+        top: 12px;
+        bottom: 12px;
+        width: 3px;
+        background: linear-gradient(to bottom, #2563eb, #06b6d4, #14b8a6);
+        border-radius: 10px;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        left: -32px;
+        top: 5px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: #2563eb;
+        border: 4px solid white;
+        box-shadow: 0 0 0 3px #dbeafe;
+    }
+
+    .story-card {
+        transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .story-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 15px 30px rgba(15, 23, 42, .08);
+    }
 </style>
 
 {% include "sidebar.html" %}
 
 <div class="flex flex-col sm:ml-64 min-h-screen bg-slate-50">
 
-    <main class="flex-1 pt-20 p-4 sm:p-6 lg:p-8">
+<main class="flex-1 pt-20 p-4 sm:p-6 lg:p-8">
 
-        <!-- ================= HERO ================= -->
+<!-- =====================================================
+     HERO
+===================================================== -->
 
-        <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-2xl">
+<section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white shadow-2xl">
 
-            <div class="absolute inset-0 opacity-[0.07]"
-                 style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px;"></div>
+    <div class="absolute inset-0 opacity-[0.07]"
+         style="background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px;"></div>
 
-            <div class="absolute -top-24 -right-16 w-96 h-96 bg-cyan-400 rounded-full blur-3xl opacity-20"></div>
+    <div class="absolute -top-24 -right-16 w-96 h-96 bg-cyan-400 rounded-full blur-3xl opacity-20"></div>
 
-            <div class="relative grid lg:grid-cols-5 gap-12 p-8 sm:p-12 items-center">
+    <div class="relative grid lg:grid-cols-5 gap-12 p-8 sm:p-12 items-center">
 
-                <!-- Photo -->
+        <div class="lg:col-span-2 flex justify-center">
+            <div class="relative">
 
-                <div class="lg:col-span-2 flex justify-center">
+                <img src="{% if owner_avatar %}{{ owner_avatar.url }}{% else %}{% static 'images/Fel14.jpg' %}{% endif %}"
+                     alt="{{ owner_name }}"
+                     class="w-64 h-80 sm:w-72 sm:h-96 object-cover rounded-3xl shadow-2xl border-4 border-white/15">
 
-                    <div class="relative">
-
-                        <img src="{% if owner_avatar %}{{ owner_avatar.url }}{% else %}{% static 'images/Fel14.jpg' %}{% endif %}"
-                             alt="{{ owner_name }}"
-                             class="w-64 h-80 sm:w-72 sm:h-96 object-cover rounded-3xl shadow-2xl border-4 border-white/15">
-
-                        <div class="absolute -bottom-5 -left-4 bg-white text-slate-800 rounded-2xl px-5 py-4 shadow-xl">
-
-                            <p class="text-xs uppercase tracking-widest text-slate-500">
-
-                                Based in
-
-                            </p>
-
-                            <p class="font-bold text-lg">{{ owner_location }}</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- Intro -->
-
-                <div class="lg:col-span-3">
-
-                    <span class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-cyan-200">
-
-                        👋 Get to know me
-
-                    </span>
-
-                    <h1 class="mt-6 text-4xl sm:text-5xl font-black leading-tight">
-
-                        {{ owner_name }}
-
-                    </h1>
-
-                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-cyan-300">
-
-                        {{ owner_headline }}
-
-                    </h2>
-
-                    <p class="mt-6 text-lg text-slate-200 leading-8">
-
-                        {% if owner_bio %}{{ owner_bio }}{% else %}I’m a Bachelor of Computer Science graduate passionate about
-                        technology, problem solving and lifelong learning. Coming from a
-                        large and loving family of eight, my background has shaped my
-                        ambition and purpose — building solutions that genuinely help people.{% endif %}
-
-                    </p>
-
-                    <!-- Quick facts -->
-
-                    <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300">
-
-                        <span class="inline-flex items-center gap-2">
-                            <i class="fa-solid fa-location-dot text-cyan-300"></i> {{ owner_location }}
-                        </span>
-
-                        <span class="inline-flex items-center gap-2">
-                            <i class="fa-solid fa-briefcase text-cyan-300"></i> Open to opportunities
-                        </span>
-
-                        <span class="inline-flex items-center gap-2">
-                            <i class="fa-solid fa-code text-cyan-300"></i> {{ projects|length }} projects built
-                        </span>
-
-                        <span class="inline-flex items-center gap-2">
-                            <i class="fa-solid fa-users text-cyan-300"></i> {{ sibling_count }} siblings
-                        </span>
-
-                    </div>
-
-                    <!-- Actions -->
-
-                    <div class="mt-8 flex flex-wrap gap-4">
-
-                        <a href="{% url 'me' %}#projects"
-                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-400 text-slate-900 font-bold hover:bg-cyan-300 transition">
-                            <i class="fa-solid fa-layer-group"></i> View my work
-                        </a>
-
-                        <a href="{{ cv_url }}"
-                           download
-                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition">
-                            <i class="fa-solid fa-download"></i> Download CV
-                        </a>
-
-                        <a href="{% url 'me' %}#contact"
-                           class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition">
-                            <i class="fa-solid fa-paper-plane"></i> Get in touch
-                        </a>
-
-                    </div>
-
+                <div class="absolute -bottom-5 -left-4 bg-white text-slate-800 rounded-2xl px-5 py-4 shadow-xl">
+                    <p class="text-xs uppercase tracking-widest text-slate-500">Born and raised</p>
+                    <p class="font-bold text-lg">Karabala, Ratta</p>
                 </div>
 
             </div>
+        </div>
 
-        </section>
+        <div class="lg:col-span-3">
 
-        <!-- ================= STATS ================= -->
+            <span class="inline-flex items-center px-4 py-2 rounded-full bg-white/10 border border-white/20 text-sm font-semibold text-cyan-200">
+                👋 My life, my journey, my story
+            </span>
 
-        <section class="mt-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+            <h1 class="mt-6 text-4xl sm:text-5xl font-black leading-tight">
+                {{ owner_name }}
+            </h1>
 
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-blue-600">{{ projects|length }}</p>
-                <p class="mt-2 text-sm text-slate-500">Projects</p>
-            </div>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-cyan-300">
+                {{ owner_headline }}
+            </h2>
 
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-teal-600">{{ skills|length }}</p>
-                <p class="mt-2 text-sm text-slate-500">Skills</p>
-            </div>
+            <p class="mt-6 text-lg text-slate-200 leading-8">
+                {% if owner_bio %}
+                    {{ owner_bio }}
+                {% else %}
+                    I am Felix Odhiambo, a Computer Science student, aspiring software
+                    developer, and technology enthusiast. Born on 25 March 1999 in
+                    Karabala Village, Ratta, Kisumu County, my journey has been shaped
+                    by family values, education, curiosity, perseverance, and a desire
+                    to use technology to solve real-world problems. I am currently
+                    completing my fourth year at Kabarak University.
+                {% endif %}
+            </p>
 
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-violet-600">{{ certifications|length }}</p>
-                <p class="mt-2 text-sm text-slate-500">Certifications</p>
-            </div>
+            <div class="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-slate-300">
 
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-amber-600">{{ education_levels.count }}</p>
-                <p class="mt-2 text-sm text-slate-500">Education levels</p>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-rose-600">{{ events|length }}</p>
-                <p class="mt-2 text-sm text-slate-500">Events</p>
-            </div>
-
-            <div class="bg-white rounded-2xl shadow-md p-6 text-center">
-                <p class="text-4xl font-black text-cyan-600">{{ blog_count }}</p>
-                <p class="mt-2 text-sm text-slate-500">Articles</p>
-            </div>
-
-        </section>
-
-        <!-- ================= STORY ================= -->
-
-        <section class="mt-6 grid lg:grid-cols-3 gap-6">
-
-            <div class="lg:col-span-2 bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
-
-                    My Story
-
+                <span class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-calendar text-cyan-300"></i>
+                    25 March 1999
                 </span>
 
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+                <span class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-cyan-300"></i>
+                    Karabala, Ratta, Kisumu
+                </span>
 
-                    From Ratta to Kabarak — building my way forward
-                </h2>
+                <span class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-cyan-300"></i>
+                    Fourth-year Computer Science student
+                </span>
 
-                <p class="mt-6 text-lg text-slate-600 leading-8">
-                    I was born to my wonderful parents, <strong class="text-slate-800">John Olao &amp; Grace Anyango</strong>,
-                    and raised as a proud grandson of <strong class="text-slate-800">Olao &amp; Omollo Masella</strong>,
-                    whose stories and values still guide me today.
-                </p>
-
-                <p class="mt-4 text-lg text-slate-600 leading-8">
-                    My journey started at <strong class="text-slate-800">Ratta Primary &amp; Secondary School</strong>,
-                    where I developed a curiosity for how things work. That curiosity pulled me
-                    towards computer science at <strong class="text-slate-800">Kabarak University</strong>,
-                    where I earned my Bachelor of Computer Science and wrote my first real programs.
-                </p>
-
-                <p class="mt-4 text-lg text-slate-600 leading-8">
-                    Today I build web applications and database systems with Django, Python,
-                    JavaScript and SQL. What drives me is simple: turn a real problem into a
-                    clean solution that someone can actually use. Outside of code you will find me
-                    behind a camera, on the football pitch, or mentoring young developers who are
-                    just starting out.
-                </p>
-
-                <div class="mt-8 grid sm:grid-cols-3 gap-4">
-
-                    <div class="bg-slate-50 rounded-2xl p-5">
-                        <i class="fa-solid fa-lightbulb text-2xl text-amber-500"></i>
-                        <p class="mt-3 font-bold">Curious by default</p>
-                        <p class="mt-1 text-sm text-slate-500">I ask why before I ask how.</p>
-                    </div>
-
-                    <div class="bg-slate-50 rounded-2xl p-5">
-                        <i class="fa-solid fa-handshake text-2xl text-teal-600"></i>
-                        <p class="mt-3 font-bold">Built around people</p>
-                        <p class="mt-1 text-sm text-slate-500">Family and community first.</p>
-                    </div>
-
-                    <div class="bg-slate-50 rounded-2xl p-5">
-                        <i class="fa-solid fa-rocket text-2xl text-blue-600"></i>
-                        <p class="mt-3 font-bold">Always shipping</p>
-                        <p class="mt-1 text-sm text-slate-500">Learning by building, not watching.</p>
-                    </div>
-
-                </div>
+                <span class="inline-flex items-center gap-2">
+                    <i class="fa-solid fa-code text-cyan-300"></i>
+                    {{ projects|length }} projects
+                </span>
 
             </div>
 
-            <!-- At a glance -->
+            <div class="mt-8 flex flex-wrap gap-4">
 
-            <aside class="bg-white rounded-3xl shadow-md p-8">
+                <a href="{% url 'me' %}#projects"
+                   class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-cyan-400 text-slate-900 font-bold hover:bg-cyan-300 transition">
+                    <i class="fa-solid fa-layer-group"></i> View my work
+                </a>
 
-                <h2 class="text-2xl font-bold text-slate-900">At a glance</h2>
+                {% if cv_url %}
+                <a href="{{ cv_url }}" download
+                   class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition">
+                    <i class="fa-solid fa-download"></i> Download CV
+                </a>
+                {% endif %}
 
-                <dl class="mt-6 space-y-5">
+                <a href="{% url 'me' %}#contact"
+                   class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition">
+                    <i class="fa-solid fa-paper-plane"></i> Contact me
+                </a>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Role</dt>
-                        <dd class="font-semibold text-slate-800 text-right">Software Developer</dd>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- =====================================================
+     QUICK STATISTICS
+===================================================== -->
+
+<section class="mt-6 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-blue-600">{{ projects|length }}</p>
+        <p class="mt-2 text-sm text-slate-500">Projects</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-teal-600">{{ skills|length }}</p>
+        <p class="mt-2 text-sm text-slate-500">Skills</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-violet-600">{{ certifications|length }}</p>
+        <p class="mt-2 text-sm text-slate-500">Certifications</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-amber-600">{{ education_levels.count }}</p>
+        <p class="mt-2 text-sm text-slate-500">Education levels</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-rose-600">{{ events|length }}</p>
+        <p class="mt-2 text-sm text-slate-500">Events</p>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-md p-6 text-center">
+        <p class="text-4xl font-black text-cyan-600">{{ blog_count }}</p>
+        <p class="mt-2 text-sm text-slate-500">Articles</p>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COMPLETE LIFE STORY
+===================================================== -->
+
+<section id="my-story" class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="max-w-4xl">
+
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            My Story
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            The journey that made me who I am
+        </h2>
+
+        <p class="mt-5 text-lg text-slate-600 leading-8">
+            Every person has a story. Mine is a journey of family, childhood,
+            education, personal growth, challenges, and the determination to
+            create a meaningful future. From my beginnings in Karabala Village
+            to my university education and professional experiences, every
+            chapter has contributed to the person I am becoming.
+        </p>
+
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-3 gap-10">
+
+        <!-- LIFE TIMELINE -->
+
+        <div class="lg:col-span-2">
+
+            <h3 class="text-2xl font-black text-slate-900 mb-10">
+                My life journey
+            </h3>
+
+            <div class="life-timeline ml-4 pl-10 space-y-12">
+
+                <!-- BIRTH -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase">
+                        25 March 1999
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        My beginning — Karabala Village
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My life journey began on 25 March 1999, when I was born
+                        in Karabala Village, Ratta, Seme Ward, Kisumu County,
+                        Kenya. This beautiful part of western Kenya is where
+                        my story began and where the foundations of my life
+                        were established.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I was born to my wonderful parents,
+                        <strong class="text-slate-800">John Olao and Grace Anyango</strong>,
+                        and I am a proud grandson of
+                        <strong class="text-slate-800">Olao and Omollo Masella</strong>.
+                        Their place in my life and the values associated with
+                        family have remained an important part of my identity.
+                    </p>
+
+                </article>
+
+
+                <!-- CHILDHOOD -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-bold uppercase">
+                        Childhood years
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Growing up in Ratta
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I grew up in Karabala Village, Ratta, surrounded by
+                        the experiences and everyday moments that make
+                        childhood special. My childhood was filled with
+                        exploration, friendships, outdoor activities, and
+                        opportunities to learn about the world around me.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I enjoyed playing football, cycling, spending time
+                        with friends, and exploring the village. These
+                        experiences gave me opportunities to build
+                        friendships, discover new things, and appreciate
+                        the simple moments of growing up.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My parents and grandparents played an important
+                        role in shaping my character. They taught me
+                        discipline and respect, values that continue to
+                        guide the way I approach life, relationships,
+                        education, and responsibilities.
+                    </p>
+
+                </article>
+
+
+                <!-- PRIMARY EDUCATION -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold uppercase">
+                        Primary education
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Discovering the value of education
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My formal education journey took me to
+                        <strong class="text-slate-800">Ratta Primary School</strong>.
+                        It was an important stage in my development, where
+                        I built the foundations of learning, discipline,
+                        and personal growth.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I particularly enjoyed learning and mathematics.
+                        My interest in understanding concepts, working
+                        through problems, and discovering how things work
+                        helped develop the curiosity that would later
+                        influence my interest in technology.
+                    </p>
+
+                </article>
+
+
+                <!-- SECONDARY EDUCATION -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-violet-100 text-violet-700 text-xs font-bold uppercase">
+                        Secondary education
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Building determination and direction
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I continued my education at
+                        <strong class="text-slate-800">Ratta Secondary School</strong>.
+                        This stage was another important part of my
+                        academic and personal development.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        Through education and everyday experiences, I
+                        continued learning the importance of commitment,
+                        patience, responsibility, and perseverance.
+                        My interest in learning and solving problems
+                        continued to influence my ambitions.
+                    </p>
+
+                </article>
+
+
+                <!-- UNIVERSITY -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-cyan-100 text-cyan-700 text-xs font-bold uppercase">
+                        University journey
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Pursuing Computer Science at Kabarak University
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My educational journey progressed to
+                        <strong class="text-slate-800">Kabarak University</strong>,
+                        where I chose to pursue Computer Science.
+                        This decision allowed me to explore my interest
+                        in technology, computing, logical thinking,
+                        programming, and problem-solving.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        University has given me the opportunity to
+                        develop my understanding of software development,
+                        databases, systems analysis, programming, and
+                        modern computing technologies.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        I am currently in my
+                        <strong class="text-slate-800">fourth year</strong>,
+                        working towards completing my Bachelor of Science
+                        in Computer Science degree. This is an important
+                        chapter in my journey, as I continue preparing
+                        myself for greater professional and personal
+                        responsibilities.
+                    </p>
+
+                </article>
+
+
+                <!-- PROFESSIONAL EXPERIENCE -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold uppercase">
+                        Professional experience
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        My experience at IEBC
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My professional journey has also included experience
+                        at the <strong class="text-slate-800">Independent
+                        Electoral and Boundaries Commission (IEBC)</strong>,
+                        where I worked as an ICT Consultant, Data Analyst,
+                        and Programmer.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        These responsibilities gave me professional exposure
+                        to information technology, data-related work, and
+                        programming. They also strengthened my appreciation
+                        of how technology and information systems contribute
+                        to the operations of organisations.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        This experience forms an important part of my
+                        transition from academic learning into the
+                        professional technology environment.
+                    </p>
+
+                </article>
+
+
+                <!-- DEVELOPMENT JOURNEY -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold uppercase">
+                        Technology and innovation
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Turning ideas into working solutions
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        As I continued growing in Computer Science, my
+                        interest shifted beyond simply learning programming
+                        languages. I became increasingly interested in
+                        developing complete systems that address practical
+                        challenges.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My development journey includes working with
+                        Python, Django, JavaScript, SQL, databases,
+                        application architecture, and deployment.
+                        I enjoy taking an idea, understanding the
+                        problem behind it, and developing a solution
+                        that people can use.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        Some of my work includes GovTracker, a government
+                        project tracking system focused on transparency,
+                        accountability, and public participation, and
+                        SecureHome AI, an Android-based home surveillance
+                        concept exploring the use of artificial intelligence.
+                    </p>
+
+                </article>
+
+
+                <!-- PRESENT AND FUTURE -->
+
+                <article class="relative">
+
+                    <span class="timeline-dot"></span>
+
+                    <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold uppercase">
+                        The journey continues
+                    </span>
+
+                    <h3 class="mt-3 text-xl font-black text-slate-900">
+                        Building the future
+                    </h3>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        Today, I continue balancing my academic journey
+                        with practical software development and professional
+                        growth. I am interested in exploring artificial
+                        intelligence, machine learning, data analysis,
+                        modern application development, and technologies
+                        that can make a positive difference.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My ambition is to keep learning, build meaningful
+                        technology, grow professionally, and use the
+                        knowledge I gain to contribute positively to
+                        society.
+                    </p>
+
+                    <p class="mt-3 text-slate-600 leading-8">
+                        My journey is still unfolding. I believe that
+                        where someone begins does not determine how far
+                        they can go. What matters is the willingness to
+                        learn, work hard, remain disciplined, and keep
+                        moving forward.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <!-- PERSONAL PROFILE -->
+
+        <aside class="space-y-6">
+
+            <div class="bg-slate-900 text-white rounded-3xl p-7">
+
+                <span class="text-cyan-300 text-sm font-bold uppercase tracking-widest">
+                    Personal profile
+                </span>
+
+                <h3 class="mt-3 text-2xl font-black">
+                    At a glance
+                </h3>
+
+                <dl class="mt-7 space-y-5">
+
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Full name</dt>
+                        <dd class="mt-1 font-semibold">{{ owner_name }}</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Education</dt>
-                        <dd class="font-semibold text-slate-800 text-right">BSc Computer Science</dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Date of birth</dt>
+                        <dd class="mt-1 font-semibold">25 March 1999</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Core stack</dt>
-                        <dd class="font-semibold text-slate-800 text-right">Python · Django · JS</dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Birthplace</dt>
+                        <dd class="mt-1 font-semibold">Karabala Village, Ratta</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Database</dt>
-                        <dd class="font-semibold text-slate-800 text-right">MySQL · Oracle SQL</dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">County</dt>
+                        <dd class="mt-1 font-semibold">Kisumu County</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Currently learning</dt>
-                        <dd class="font-semibold text-slate-800 text-right">AI &amp; Machine Learning</dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">University</dt>
+                        <dd class="mt-1 font-semibold">Kabarak University</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4 border-b border-slate-100 pb-4">
-                        <dt class="text-slate-500">Languages</dt>
-                        <dd class="font-semibold text-slate-800 text-right">English · Kiswahili</dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Academic status</dt>
+                        <dd class="mt-1 font-semibold">Fourth-year student</dd>
                     </div>
 
-                    <div class="flex justify-between gap-4">
-                        <dt class="text-slate-500">Community</dt>
-                        <dd class="font-semibold text-slate-800 text-right">
-                            {{ volunteer_count }} volunteers · {{ member_count }} members
-                        </dd>
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Degree</dt>
+                        <dd class="mt-1 font-semibold">BSc Computer Science (in progress)</dd>
+                    </div>
+
+                    <div class="border-b border-white/10 pb-4">
+                        <dt class="text-slate-400 text-sm">Professional experience</dt>
+                        <dd class="mt-1 font-semibold">ICT Consultant, Data Analyst &amp; Programmer</dd>
+                    </div>
+
+                    <div>
+                        <dt class="text-slate-400 text-sm">Core technologies</dt>
+                        <dd class="mt-1 font-semibold">Python · Django · JavaScript · SQL</dd>
                     </div>
 
                 </dl>
 
                 <a href="{% url 'me' %}#contact"
-                   class="mt-8 block text-center px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-blue-700 transition">
-                    Work with me
+                   class="mt-8 block text-center px-6 py-3 rounded-xl bg-cyan-400 text-slate-900 font-bold hover:bg-cyan-300 transition">
+                    Connect with me
                 </a>
 
-            </aside>
+            </div>
 
-        </section>
 
-        <!-- ================= WHAT I DO ================= -->
+            <div class="bg-blue-50 rounded-3xl p-7">
 
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+                <div class="text-3xl">🎯</div>
 
-            <div class="text-center">
+                <h3 class="mt-4 text-xl font-black text-blue-900">
+                    My guiding principles
+                </h3>
 
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+                <ul class="mt-5 space-y-4 text-sm text-slate-700">
 
-                    Expertise
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-check text-blue-600 mt-1"></i>
+                        Hard work and perseverance
+                    </li>
 
-                </span>
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-check text-blue-600 mt-1"></i>
+                        Discipline and respect
+                    </li>
 
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-check text-blue-600 mt-1"></i>
+                        Lifelong learning
+                    </li>
 
-                    What I Do
-                </h2>
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-check text-blue-600 mt-1"></i>
+                        Solving meaningful problems
+                    </li>
 
-                <p class="mt-4 text-slate-600 max-w-3xl mx-auto">
-                    I turn ideas into working software — from data models to polished interfaces.
-                </p>
+                    <li class="flex gap-3">
+                        <i class="fa-solid fa-check text-blue-600 mt-1"></i>
+                        Making a positive contribution
+                    </li>
+
+                </ul>
 
             </div>
 
-            <div class="mt-10 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     WHAT I DO
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="text-center">
+
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Expertise
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            What I Do
+        </h2>
+
+        <p class="mt-4 text-slate-600 max-w-3xl mx-auto">
+            I enjoy combining technology, creativity, and problem-solving
+            to develop useful digital solutions.
+        </p>
+
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">💻</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Web Development</h3>
+            <p class="mt-3 text-slate-600">
+                Developing web applications and portals using Django,
+                Python, JavaScript, and modern frontend technologies.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">🗄️</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Database Systems</h3>
+            <p class="mt-3 text-slate-600">
+                Database design, data management, SQL queries,
+                and information systems.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">📊</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Data Analysis</h3>
+            <p class="mt-3 text-slate-600">
+                Working with data to understand information,
+                identify patterns, and support decision-making.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">⚙️</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">System Development</h3>
+            <p class="mt-3 text-slate-600">
+                Designing and developing software systems
+                that address practical challenges.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">🤖</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">AI &amp; Machine Learning</h3>
+            <p class="mt-3 text-slate-600">
+                Exploring intelligent applications, machine learning,
+                and data-driven solutions.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">🎨</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">UI / UX Design</h3>
+            <p class="mt-3 text-slate-600">
+                Creating clean, responsive, and user-friendly
+                interfaces for digital products.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">📷</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Photography</h3>
+            <p class="mt-3 text-slate-600">
+                Capturing moments, experiences, and stories
+                through photography.
+            </p>
+        </div>
+
+        <div class="story-card bg-slate-50 rounded-2xl p-6">
+            <div class="text-4xl">🌱</div>
+            <h3 class="mt-4 text-xl font-bold text-slate-900">Personal Development</h3>
+            <p class="mt-3 text-slate-600">
+                Continuing to learn, improve, share knowledge,
+                and develop professionally.
+            </p>
+        </div>
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">💻</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">Web Development</h3>
-                    <p class="mt-3 text-slate-600">
-                        Responsive web applications and portals built with Django, Python and Tailwind CSS.
-                    </p>
-                </div>
+    </div>
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">🗄️</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">Database Systems</h3>
-                    <p class="mt-3 text-slate-600">
-                        Schema design, queries and optimisation across MySQL and Oracle SQL.
-                    </p>
-                </div>
+</section>
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">🎨</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">UI / UX Design</h3>
-                    <p class="mt-3 text-slate-600">
-                        Clean, accessible interfaces designed mobile first and built with modern CSS.
-                    </p>
-                </div>
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">⚙️</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">System Development</h3>
-                    <p class="mt-3 text-slate-600">
-                        Complete business systems, from requirements gathering to deployment.
-                    </p>
-                </div>
+<!-- =====================================================
+     SKILLS
+===================================================== -->
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">🤖</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">AI &amp; Data</h3>
-                    <p class="mt-3 text-slate-600">
-                        Machine learning experiments and data analysis that turn raw data into insight.
-                    </p>
-                </div>
+<section class="mt-6 grid lg:grid-cols-2 gap-6">
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">🎓</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">Mentoring</h3>
-                    <p class="mt-3 text-slate-600">
-                        Coaching new developers and running coding bootcamps for young talent.
-                    </p>
-                </div>
+    <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">📷</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">Photography</h3>
-                    <p class="mt-3 text-slate-600">
-                        Documenting community work, events and everyday life through the lens.
-                    </p>
-                </div>
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Skills
+        </span>
 
-                <div class="bg-slate-50 rounded-2xl p-6 hover:-translate-y-1 hover:shadow-lg transition">
-                    <div class="text-4xl">🌱</div>
-                    <h3 class="mt-4 text-xl font-bold text-slate-900">Community Work</h3>
-                    <p class="mt-3 text-slate-600">
-                        Tree planting, child care and clean-up drives organised through the foundation.
-                    </p>
-                </div>
+        <h2 class="mt-3 text-3xl font-black text-slate-900">
+            What I am good at
+        </h2>
 
-            </div>
+        <div class="mt-8 space-y-6">
 
-        </section>
+            {% for skill in skills %}
 
-        <!-- ================= SKILLS ================= -->
-
-        <section class="mt-6 grid lg:grid-cols-2 gap-6">
-
-            <!-- Skill bars -->
-
-            <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
-
-                    Skills
-                </span>
-
-                <h2 class="mt-3 text-3xl font-black text-slate-900">What I am good at</h2>
-
-                <div class="mt-8 space-y-6">
-
-                    {% for skill in skills %}
-
-                    <div>
-
-                        <div class="flex items-center justify-between">
-
-                            <span class="font-semibold text-slate-800">{{ skill.name }}</span>
-
-                            <span class="text-sm font-bold text-blue-600">{{ skill.proficiency }}%</span>
-
-                        </div>
-
-                        <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
-
-                            <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-3 rounded-full"
-                                 style="width: {{ skill.proficiency }}%"></div>
-
-                        </div>
-
-                    </div>
-
-                    {% empty %}
-
-                    <p class="text-slate-500">No skills recorded yet.</p>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-            <!-- Stack + certifications -->
-
-            <div class="space-y-6">
-
-                <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                    <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
-
-                        Toolbox
-                    </span>
-
-                    <h2 class="mt-3 text-3xl font-black text-slate-900">Technologies I use</h2>
-
-                    <div class="mt-6 flex flex-wrap gap-3">
-
-                        <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold">Python</span>
-                        <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold">Django</span>
-                        <span class="px-4 py-2 rounded-full bg-yellow-100 text-yellow-700 font-semibold">JavaScript</span>
-                        <span class="px-4 py-2 rounded-full bg-sky-100 text-sky-700 font-semibold">Tailwind CSS</span>
-                        <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">SQL</span>
-                        <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">MySQL</span>
-                        <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">Oracle SQL</span>
-                        <span class="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold">HTML5</span>
-                        <span class="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold">CSS3</span>
-                        <span class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Git &amp; GitHub</span>
-                        <span class="px-4 py-2 rounded-full bg-rose-100 text-rose-700 font-semibold">Machine Learning</span>
-                        <span class="px-4 py-2 rounded-full bg-indigo-100 text-indigo-700 font-semibold">Data Science</span>
-                        <span class="px-4 py-2 rounded-full bg-orange-100 text-orange-700 font-semibold">Cloud Deploys</span>
-
-                    </div>
-
-                </div>
-
-                <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                    <span class="text-violet-600 font-bold uppercase tracking-widest text-sm">
-
-                        Credentials
-                    </span>
-
-                    <h2 class="mt-3 text-3xl font-black text-slate-900">Certifications</h2>
-
-                    <div class="mt-6 space-y-4">
-
-                        {% for cert in certifications %}
-
-                        <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
-
-                            <span class="w-11 h-11 shrink-0 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center text-lg">
-                                <i class="fa-solid fa-certificate"></i>
-                            </span>
-
-                            <div class="min-w-0">
-
-                                <p class="font-bold text-slate-800">{{ cert.title }}</p>
-
-                                <p class="text-sm text-violet-600 font-semibold">{{ cert.issuing_organization }}</p>
-
-                                <p class="text-xs text-slate-500 mt-1">
-                                    Issued {{ cert.date_issued|date:"M Y" }}
-                                    {% if cert.credential_url %}
-                                    &middot; <a href="{{ cert.credential_url }}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">View credential</a>
-                                    {% endif %}
-                                </p>
-
-                            </div>
-
-                        </div>
-
-                        {% empty %}
-
-                        <p class="text-slate-500">No certifications recorded yet.</p>
-
-                        {% endfor %}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ================= EDUCATION ================= -->
-
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-            <div class="text-center">
-
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
-
-                    Education
-                </span>
-
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
-
-                    My Academic Journey
-                </h2>
-
-            </div>
-
-            <div class="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-
-                {% for edu in education_levels %}
-
-                <div class="relative bg-slate-50 rounded-2xl p-7 hover:-translate-y-1 hover:shadow-lg transition">
-
-                    <div class="flex items-start justify-between gap-4">
-
-                        <span class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-graduation-cap"></i>
-                        </span>
-
-                        {% if edu.Year %}
-
-                        <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
-                            {{ edu.Year }}
-                        </span>
-
-                        {% endif %}
-
-                    </div>
-
-                    <h3 class="mt-5 text-xl font-bold text-slate-900">{{ edu.level }}</h3>
-
-                    <p class="mt-1 text-blue-600 font-semibold">{{ edu.school }}</p>
-
-                    <p class="mt-3 text-slate-600 text-sm leading-6">
-                        {{ edu.description|truncatewords:30 }}
-                    </p>
-
-                    {% if edu.Grade %}
-
-                    <p class="mt-4 text-xs font-semibold text-slate-500">
-                        Result: <span class="text-slate-700">{{ edu.Grade }}</span>
-                    </p>
-
-                    {% endif %}
-
-                </div>
-
-                {% empty %}
-
-                <p class="col-span-full text-center text-slate-500 py-8">Education details coming soon.</p>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-        <!-- ================= EXPERIENCE ================= -->
-
-        <section class="mt-6 grid lg:grid-cols-2 gap-6">
-
-            <!-- Timeline -->
-
-            <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
-
-                    Experience
-                </span>
-
-                <h2 class="mt-3 text-3xl font-black text-slate-900">Where I have worked</h2>
-
-                <div class="mt-8 space-y-8 border-l-4 border-blue-600 pl-8">
-
-                    {% for experience in experiences %}
-
-                    <div class="relative">
-                        <span class="absolute -left-11 top-1 w-6 h-6 rounded-full {% cycle 'bg-blue-600' 'bg-teal-600' 'bg-violet-600' 'bg-rose-600' %} border-4 border-white"></span>
-                        <h3 class="text-xl font-bold text-slate-900">{{ experience.title }}</h3>
-                        <p class="{% cycle 'text-blue-600' 'text-teal-600' 'text-violet-600' 'text-rose-600' %} font-semibold text-sm">{{ experience.organisation }}</p>
-                        <p class="text-xs text-slate-500">{{ experience.period }}</p>
-                        {% if experience.description %}
-                        <p class="mt-2 text-slate-600 text-sm">
-                            {{ experience.description }}
-                        </p>
-                        {% endif %}
-                    </div>
-
-                    {% empty %}
-
-                    <p class="text-sm text-slate-500">The work history is being updated.</p>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
-            <!-- Projects -->
-
-            <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
+            <div>
 
                 <div class="flex items-center justify-between">
-
-                    <div>
-
-                        <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
-                            Portfolio
-                        </span>
-
-                        <h2 class="mt-3 text-3xl font-black text-slate-900">Selected projects</h2>
-
-                    </div>
-
-                    <a href="{% url 'me' %}#projects" class="text-sm text-blue-600 font-semibold hover:underline">All</a>
-
+                    <span class="font-semibold text-slate-800">{{ skill.name }}</span>
+                    <span class="text-sm font-bold text-blue-600">{{ skill.proficiency }}%</span>
                 </div>
 
-                <div class="mt-8 space-y-5">
-
-                    {% for project in projects %}
-
-                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 transition">
-
-                        {% if project.image %}
-
-                        <img src="{{ project.image.url }}"
-                             alt="{{ project.title }}"
-                             class="w-20 h-20 rounded-xl object-cover shrink-0">
-
-                        {% else %}
-
-                        <span class="w-20 h-20 rounded-xl bg-slate-200 flex items-center justify-center text-slate-400 shrink-0">
-                            <i class="fa-solid fa-code text-2xl"></i>
-                        </span>
-
-                        {% endif %}
-
-                        <div class="min-w-0">
-
-                            <h3 class="font-bold text-slate-900">{{ project.title }}</h3>
-
-                            <p class="text-sm text-slate-600 mt-1">{{ project.description|truncatewords:16 }}</p>
-
-                            {% if project.tech_list %}
-
-                            <div class="flex flex-wrap gap-2 mt-3">
-
-                                {% for tech in project.tech_list %}
-
-                                <span class="px-2.5 py-1 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-200">
-                                    {{ tech }}
-                                </span>
-
-                                {% endfor %}
-
-                            </div>
-
-                            {% endif %}
-
-                            <div class="flex gap-4 mt-3 text-xs font-semibold">
-
-                                {% if project.live_demo %}
-                                <a href="{{ project.live_demo }}" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Live demo</a>
-                                {% endif %}
-
-                                {% if project.github_link %}
-                                <a href="{{ project.github_link }}" target="_blank" rel="noopener" class="text-slate-600 hover:underline">GitHub</a>
-                                {% endif %}
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    {% empty %}
-
-                    <p class="text-slate-500">Projects coming soon.</p>
-
-                    {% endfor %}
-
+                <div class="w-full bg-slate-200 rounded-full h-3 mt-2">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-3 rounded-full"
+                         style="width: {{ skill.proficiency }}%"></div>
                 </div>
 
             </div>
 
-        </section>
+            {% empty %}
 
-        <!-- ================= COMMUNITY / EVENTS ================= -->
+            <p class="text-slate-500">No skills recorded yet.</p>
 
-        <section class="mt-6 grid lg:grid-cols-3 gap-6">
+            {% endfor %}
 
-            <!-- Giving back -->
+        </div>
 
-            <div class="bg-gradient-to-br from-teal-600 to-emerald-700 text-white rounded-3xl shadow-md p-8">
+    </div>
 
-                <div class="text-4xl">🌱</div>
 
-                <h2 class="mt-4 text-2xl font-black">Giving Back</h2>
+    <div class="space-y-6">
 
-                <p class="mt-3 text-teal-50 leading-7">
-                    I volunteer in coding bootcamps to equip underprivileged youth with digital
-                    skills, and join community drives for tree planting, child care and
-                    clean-up programmes. Sharing knowledge is how I create positive change.
-                </p>
+        <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
 
-                <div class="mt-6 grid grid-cols-2 gap-4 text-center">
+            <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
+                Toolbox
+            </span>
 
-                    <div class="bg-white/10 rounded-xl p-4">
-                        <p class="text-3xl font-black">{{ volunteer_count }}</p>
-                        <p class="text-xs text-teal-100 mt-1">Volunteers</p>
-                    </div>
+            <h2 class="mt-3 text-3xl font-black text-slate-900">
+                Technologies I use
+            </h2>
 
-                    <div class="bg-white/10 rounded-xl p-4">
-                        <p class="text-3xl font-black">{{ sibling_count }}</p>
-                        <p class="text-xs text-teal-100 mt-1">Family</p>
-                    </div>
+            <div class="mt-6 flex flex-wrap gap-3">
 
-                </div>
-
-                <a href="{% url 'me' %}#contact"
-                   class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-teal-700 font-bold hover:bg-teal-50 transition">
-                    <i class="fa-solid fa-hands-helping"></i> Volunteer with us
-                </a>
-
-            </div>
-
-            <!-- Events -->
-
-            <div class="lg:col-span-2 bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-                <div class="flex items-center justify-between">
-
-                    <div>
-
-                        <span class="text-rose-600 font-bold uppercase tracking-widest text-sm">
-                            Events
-                        </span>
-
-                        <h2 class="mt-3 text-3xl font-black text-slate-900">Talks, workshops &amp; community drives</h2>
-
-                    </div>
-
-                    <a href="{% url 'me' %}#experience" class="text-sm text-blue-600 font-semibold hover:underline">All</a>
-
-                </div>
-
-                <div class="mt-8 grid sm:grid-cols-2 gap-4">
-
-                    {% for event in events %}
-
-                    <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-md transition">
-
-                        {% if event.start_date %}
-
-                        <div class="w-14 h-14 shrink-0 rounded-xl bg-rose-500 text-white flex flex-col items-center justify-center">
-                            <span class="text-[10px] uppercase leading-none">{{ event.start_date|date:"M" }}</span>
-                            <span class="text-lg font-bold leading-none">{{ event.start_date|date:"d" }}</span>
-                        </div>
-
-                        {% endif %}
-
-                        <div class="min-w-0">
-
-                            <h3 class="font-bold text-slate-900">{{ event.title }}</h3>
-
-                            <p class="text-sm text-slate-600 mt-1">{{ event.description|truncatewords:14 }}</p>
-
-                            {% if event.location %}
-                            <p class="text-xs text-slate-500 mt-2">
-                                <i class="fa-solid fa-location-dot mr-1 text-blue-500"></i>{{ event.location.name }}
-                            </p>
-                            {% endif %}
-
-                        </div>
-
-                    </div>
-
-                    {% empty %}
-
-                    <p class="col-span-full text-slate-500">No events scheduled yet.</p>
-
-                    {% endfor %}
-
-                </div>
+                <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold">Python</span>
+                <span class="px-4 py-2 rounded-full bg-blue-100 text-blue-700 font-semibold">Django</span>
+                <span class="px-4 py-2 rounded-full bg-yellow-100 text-yellow-700 font-semibold">JavaScript</span>
+                <span class="px-4 py-2 rounded-full bg-sky-100 text-sky-700 font-semibold">Tailwind CSS</span>
+                <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">SQL</span>
+                <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">MySQL</span>
+                <span class="px-4 py-2 rounded-full bg-slate-200 text-slate-700 font-semibold">Oracle SQL</span>
+                <span class="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold">HTML5</span>
+                <span class="px-4 py-2 rounded-full bg-purple-100 text-purple-700 font-semibold">CSS3</span>
+                <span class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 font-semibold">Git &amp; GitHub</span>
+                <span class="px-4 py-2 rounded-full bg-rose-100 text-rose-700 font-semibold">Machine Learning</span>
+                <span class="px-4 py-2 rounded-full bg-indigo-100 text-indigo-700 font-semibold">Data Science</span>
+                <span class="px-4 py-2 rounded-full bg-orange-100 text-orange-700 font-semibold">Cloud Deployment</span>
 
             </div>
 
-        </section>
+        </div>
 
-        <!-- ================= COMMUNITY WORK ================= -->
 
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+        <div class="bg-white rounded-3xl shadow-md p-8 sm:p-10">
 
-            <div class="text-center">
+            <span class="text-violet-600 font-bold uppercase tracking-widest text-sm">
+                Credentials
+            </span>
 
-                <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
+            <h2 class="mt-3 text-3xl font-black text-slate-900">
+                Certifications
+            </h2>
 
-                    Community Work
-                </span>
+            <div class="mt-6 space-y-4">
 
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
-                    Projects that reach people
-                </h2>
+                {% for cert in certifications %}
 
-                <p class="mt-4 text-slate-600 max-w-3xl mx-auto">
-                    Beyond software, I use technology and leadership on community
-                    programmes — from environmental clean-ups to child care and civic tracking.
-                </p>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
 
-            </div>
-
-            <div class="mt-10 grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
-
-                {% for item in portfolio_items %}
-
-                <div class="bg-slate-50 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-lg transition flex flex-col">
-
-                    {% if item.image %}
-
-                    <img src="{{ item.image.url }}"
-                         alt="{{ item.title }}"
-                         class="w-full h-44 object-cover">
-
-                    {% endif %}
-
-                    <div class="p-6 flex flex-col flex-grow">
-
-                        <div class="flex items-center gap-3">
-
-                            <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-bold uppercase">
-                                {{ item.category }}
-                            </span>
-
-                            <span class="text-xs text-slate-400">{{ item.date_created|date:"M Y" }}</span>
-
-                        </div>
-
-                        <h3 class="mt-4 text-lg font-bold text-slate-900">{{ item.title }}</h3>
-
-                        <p class="mt-2 text-sm text-slate-600 flex-grow">
-                            {{ item.description|truncatewords:26 }}
-                        </p>
-
-                        {% if item.technology %}
-
-                        <p class="mt-4 text-xs text-slate-500">
-                            <span class="font-semibold text-slate-700">Tools:</span>
-                            {{ item.technology|truncatewords:12 }}
-                        </p>
-
-                        {% endif %}
-
-                    </div>
-
-                </div>
-
-                {% empty %}
-
-                <p class="col-span-full text-center text-slate-500 py-8">Community work coming soon.</p>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-        <!-- ================= TESTIMONIALS ================= -->
-
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-            <div class="text-center">
-
-                <span class="text-amber-500 font-bold uppercase tracking-widest text-sm">
-                    Testimonials
-                </span>
-
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">What people say</h2>
-
-            </div>
-
-            <div class="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-
-                {% for testimonial in testimonials %}
-
-                <div class="bg-slate-50 rounded-2xl p-7">
-
-                    <div class="text-yellow-400 tracking-widest">★★★★★</div>
-
-                    <p class="mt-4 text-slate-600 italic leading-7">
-                        “{{ testimonial.message }}”
-                    </p>
-
-                    <div class="mt-6 flex items-center gap-3">
-
-                        {% if testimonial.image %}
-
-                        <img src="{{ testimonial.image.url }}" alt="{{ testimonial.name }}"
-                             class="w-11 h-11 rounded-full object-cover">
-
-                        {% else %}
-
-                        <span class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
-                            {{ testimonial.name|slice:":1" }}
-                        </span>
-
-                        {% endif %}
-
-                        <div>
-
-                            <p class="font-bold text-slate-900">{{ testimonial.name }}</p>
-
-                            <p class="text-xs text-slate-500">{{ testimonial.designation }}</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                {% empty %}
-
-                <p class="col-span-full text-center text-slate-500 py-8">Testimonials coming soon.</p>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-        <!-- ================= GALLERY ================= -->
-
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
-
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-
-                <div>
-
-                    <span class="text-cyan-600 font-bold uppercase tracking-widest text-sm">
-                        Gallery
+                    <span class="w-11 h-11 shrink-0 rounded-xl bg-violet-100 text-violet-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-certificate"></i>
                     </span>
 
-                    <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">Moments from the journey</h2>
+                    <div class="min-w-0">
 
-                </div>
+                        <p class="font-bold text-slate-800">{{ cert.title }}</p>
 
-                <a href="{% url 'me' %}#gallery"
-                   class="px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-blue-700 transition text-center">
-                    Open gallery →
-                </a>
+                        <p class="text-sm text-violet-600 font-semibold">
+                            {{ cert.issuing_organization }}
+                        </p>
 
-            </div>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Issued {{ cert.date_issued|date:"M Y" }}
 
-            <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                            {% if cert.credential_url %}
+                            &middot;
+                            <a href="{{ cert.credential_url }}" target="_blank" rel="noopener"
+                               class="text-blue-600 hover:underline">
+                                View credential
+                            </a>
+                            {% endif %}
+                        </p>
 
-                {% for item in media %}
-
-                <a href="{% url 'me' %}#gallery"
-                   class="group relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3]">
-
-                    {% if item.image %}
-
-                    <img src="{{ item.image.url }}"
-                         alt="{{ item.title }}"
-                         class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
-
-                    {% endif %}
-
-                    <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-3">
-                        <span class="text-white text-sm font-semibold">{{ item.title }}</span>
-                    </span>
-
-                </a>
-
-                {% empty %}
-
-                <p class="col-span-full text-center text-slate-500 py-8">No photos yet.</p>
-
-                {% endfor %}
-
-            </div>
-
-        </section>
-
-        <!-- ================= FAQ ================= -->
-
-        {% if faqs %}
-
-        <section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10" x-data="{ open: null }">
-
-            <div class="text-center">
-
-                <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
-                    FAQ
-                </span>
-
-                <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">Frequently asked questions</h2>
-
-            </div>
-
-            <div class="mt-10 max-w-4xl mx-auto">
-
-                {% for faq in faqs %}
-
-                <div class="border-b border-slate-200 last:border-0">
-
-                    <button type="button"
-                            @click="open = open === {{ forloop.counter }} ? null : {{ forloop.counter }}"
-                            class="w-full text-left py-5 flex items-center justify-between gap-6">
-
-                        <span class="font-bold text-slate-800 text-lg">{{ faq.question }}</span>
-
-                        <span class="text-blue-600 text-2xl font-bold"
-                              x-text="open === {{ forloop.counter }} ? '−' : '+'"></span>
-
-                    </button>
-
-                    <div x-show="open === {{ forloop.counter }}" x-transition class="pb-5 text-slate-600">
-                        {{ faq.answer }}
                     </div>
 
                 </div>
 
+                {% empty %}
+
+                <p class="text-slate-500">No certifications recorded yet.</p>
+
                 {% endfor %}
 
             </div>
 
-        </section>
+        </div>
 
-        {% endif %}
+    </div>
 
-        <!-- ================= FUN FACTS ================= -->
+</section>
 
-        <section class="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
 
-            <div class="bg-purple-50 rounded-2xl p-7">
-                <div class="text-3xl">🧪</div>
-                <h3 class="mt-4 text-lg font-bold text-purple-800">Fun facts</h3>
-                <p class="mt-2 text-slate-600 text-sm">
-                    I have memorised the periodic table for fun and I dream of climbing
-                    Mount Kilimanjaro one day.
-                </p>
+<!-- =====================================================
+     EDUCATION
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="text-center">
+
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Education
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            My Academic Journey
+        </h2>
+
+        <p class="mt-4 text-slate-600 max-w-3xl mx-auto">
+            Education has been an important part of my personal
+            development and preparation for the future.
+        </p>
+
+    </div>
+
+    <div class="mt-12 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        {% for edu in education_levels %}
+
+        <div class="story-card bg-slate-50 rounded-2xl p-7">
+
+            <div class="flex items-start justify-between gap-4">
+
+                <span class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </span>
+
+                {% if edu.Year %}
+                <span class="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">
+                    {{ edu.Year }}
+                </span>
+                {% endif %}
+
             </div>
 
-            <div class="bg-amber-50 rounded-2xl p-7">
-                <div class="text-3xl">⚽</div>
-                <h3 class="mt-4 text-lg font-bold text-amber-800">Off the clock</h3>
-                <p class="mt-2 text-slate-600 text-sm">
-                    Football, photography, family time and meeting people from different
-                    backgrounds to learn from their stories.
-                </p>
-            </div>
+            <h3 class="mt-5 text-xl font-bold text-slate-900">{{ edu.level }}</h3>
 
-            <div class="bg-rose-50 rounded-2xl p-7">
-                <div class="text-3xl">💭</div>
-                <h3 class="mt-4 text-lg font-bold text-rose-800">Favourite quote</h3>
-                <p class="mt-2 text-slate-600 text-sm italic">
-                    “The best way to predict the future is to invent it.” — Alan Kay
-                </p>
-            </div>
+            <p class="mt-1 text-blue-600 font-semibold">{{ edu.school }}</p>
 
-            <div class="bg-emerald-50 rounded-2xl p-7">
-                <div class="text-3xl">🚀</div>
-                <h3 class="mt-4 text-lg font-bold text-emerald-800">Right now</h3>
-                <p class="mt-2 text-slate-600 text-sm">
-                    Exploring AI and machine learning for fintech while mentoring young
-                    tech enthusiasts to spark innovation.
-                </p>
-            </div>
-
-        </section>
-
-        <!-- ================= CTA ================= -->
-
-        <section class="mt-6 rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white p-10 sm:p-14 text-center shadow-xl">
-
-            <h2 class="text-3xl sm:text-4xl font-black">Let’s build something meaningful</h2>
-
-            <p class="mt-4 text-blue-100 max-w-2xl mx-auto text-lg">
-                Whether you need a web application, a database system, a design refresh or
-                a mentor — I would love to hear from you.
+            <p class="mt-3 text-slate-600 text-sm leading-6">
+                {{ edu.description|truncatewords:30 }}
             </p>
 
-            <div class="mt-8 flex flex-wrap justify-center gap-4">
+            {% if edu.Grade %}
+            <p class="mt-4 text-xs font-semibold text-slate-500">
+                Result: <span class="text-slate-700">{{ edu.Grade }}</span>
+            </p>
+            {% endif %}
 
-                <a href="{% url 'me' %}#contact"
-                   class="px-8 py-4 rounded-xl bg-white text-blue-700 font-bold hover:bg-blue-50 transition">
-                    <i class="fa-solid fa-paper-plane mr-2"></i> Start a conversation
-                </a>
+        </div>
 
-                <a href="{% url 'me' %}"
-                   class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 font-semibold transition">
-                    Back to home
-                </a>
+        {% empty %}
+
+        <p class="col-span-full text-center text-slate-500 py-8">
+            Education details coming soon.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="mt-8 bg-blue-50 border border-blue-100 rounded-2xl p-6">
+
+        <div class="flex items-start gap-4">
+
+            <span class="text-3xl">🎓</span>
+
+            <div>
+                <h3 class="font-bold text-blue-900">
+                    Current academic milestone
+                </h3>
+
+                <p class="mt-2 text-sm text-slate-700 leading-7">
+                    I am currently in my fourth year at Kabarak University,
+                    pursuing a Bachelor of Science in Computer Science
+                    and working towards completing my degree.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PROFESSIONAL EXPERIENCE
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+        Professional experience
+    </span>
+
+    <h2 class="mt-3 text-3xl font-black text-slate-900">
+        My professional journey
+    </h2>
+
+    <p class="mt-4 text-slate-600 leading-7 max-w-3xl">
+        My professional experiences have allowed me to apply my
+        technical knowledge in practical environments and develop
+        a better understanding of information technology, data,
+        and software development.
+    </p>
+
+    <div class="mt-8 grid md:grid-cols-2 gap-6">
+
+        <!-- IEBC -->
+
+        <div class="rounded-2xl bg-blue-50 border border-blue-100 p-7">
+
+            <div class="flex items-center gap-3">
+
+                <span class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-building"></i>
+                </span>
+
+                <div>
+                    <h3 class="text-xl font-black text-slate-900">IEBC</h3>
+                    <p class="text-sm text-blue-700 font-semibold">
+                        Independent Electoral and Boundaries Commission
+                    </p>
+                </div>
 
             </div>
 
-        </section>
+            <p class="mt-5 text-slate-600 leading-7">
+                I worked at IEBC as an ICT Consultant, Data Analyst,
+                and Programmer. This experience forms part of my
+                professional development and practical exposure
+                to the technology field.
+            </p>
 
-    </main>
+            <div class="mt-5 flex flex-wrap gap-2">
 
-    {% include "footer.html" %}
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">ICT Consultant</span>
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">Data Analyst</span>
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">Programmer</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- Other experience from database -->
+
+        <div class="rounded-2xl bg-slate-50 p-7">
+
+            <h3 class="text-xl font-black text-slate-900">
+                Other professional experience
+            </h3>
+
+            <div class="mt-6 space-y-6">
+
+                {% for experience in experiences %}
+
+                <div class="border-l-4 border-blue-600 pl-5">
+
+                    <h4 class="font-bold text-slate-900">
+                        {{ experience.title }}
+                    </h4>
+
+                    <p class="text-blue-600 font-semibold text-sm">
+                        {{ experience.organisation }}
+                    </p>
+
+                    <p class="text-xs text-slate-500 mt-1">
+                        {{ experience.period }}
+                    </p>
+
+                    {% if experience.description %}
+                    <p class="mt-2 text-slate-600 text-sm leading-6">
+                        {{ experience.description }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                {% empty %}
+
+                <p class="text-sm text-slate-500">
+                    Additional professional experience will be updated here.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SELECTED PROJECTS
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="flex items-center justify-between gap-4">
+
+        <div>
+            <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
+                Portfolio
+            </span>
+
+            <h2 class="mt-3 text-3xl font-black text-slate-900">
+                Selected projects
+            </h2>
+        </div>
+
+        <a href="{% url 'me' %}#projects"
+           class="text-sm text-blue-600 font-semibold hover:underline">
+            All projects
+        </a>
+
+    </div>
+
+    <!-- Featured projects -->
+
+    <div class="mt-8 grid md:grid-cols-2 gap-5">
+
+        <div class="story-card rounded-2xl bg-blue-50 border border-blue-100 p-6">
+
+            <span class="text-3xl">🏛️</span>
+
+            <h3 class="mt-4 text-xl font-black text-slate-900">
+                GovTracker
+            </h3>
+
+            <p class="mt-3 text-sm text-slate-600 leading-7">
+                A government project tracking system designed to
+                promote transparency, accountability, and public
+                participation. The system focuses on centralising
+                project information and helping stakeholders follow
+                project progress.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">Django</span>
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">Python</span>
+                <span class="px-3 py-1 rounded-full bg-white text-blue-700 text-xs font-bold">Database systems</span>
+            </div>
+
+        </div>
+
+
+        <div class="story-card rounded-2xl bg-emerald-50 border border-emerald-100 p-6">
+
+            <span class="text-3xl">🏠</span>
+
+            <h3 class="mt-4 text-xl font-black text-slate-900">
+                SecureHome AI
+            </h3>
+
+            <p class="mt-3 text-sm text-slate-600 leading-7">
+                An Android home surveillance application concept
+                exploring the integration of artificial intelligence
+                with CCTV and IP camera monitoring to support
+                intelligent home security.
+            </p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-white text-emerald-700 text-xs font-bold">Android</span>
+                <span class="px-3 py-1 rounded-full bg-white text-emerald-700 text-xs font-bold">Java</span>
+                <span class="px-3 py-1 rounded-full bg-white text-emerald-700 text-xs font-bold">Firebase</span>
+                <span class="px-3 py-1 rounded-full bg-white text-emerald-700 text-xs font-bold">AI</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Projects from database -->
+
+    <div class="mt-8 space-y-5">
+
+        {% for project in projects %}
+
+        <div class="flex flex-col sm:flex-row gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-slate-100 transition">
+
+            {% if project.image %}
+
+            <img src="{{ project.image.url }}"
+                 alt="{{ project.title }}"
+                 class="w-full sm:w-24 h-40 sm:h-24 rounded-xl object-cover shrink-0">
+
+            {% else %}
+
+            <span class="w-full sm:w-24 h-40 sm:h-24 rounded-xl bg-slate-200 flex items-center justify-center text-slate-400 shrink-0">
+                <i class="fa-solid fa-code text-2xl"></i>
+            </span>
+
+            {% endif %}
+
+            <div class="min-w-0 flex-1">
+
+                <h3 class="font-bold text-slate-900">{{ project.title }}</h3>
+
+                <p class="text-sm text-slate-600 mt-1">
+                    {{ project.description|truncatewords:25 }}
+                </p>
+
+                {% if project.tech_list %}
+                <div class="flex flex-wrap gap-2 mt-3">
+
+                    {% for tech in project.tech_list %}
+                    <span class="px-2.5 py-1 rounded-full bg-white text-slate-600 text-xs font-semibold border border-slate-200">
+                        {{ tech }}
+                    </span>
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+
+                <div class="flex gap-4 mt-3 text-xs font-semibold">
+
+                    {% if project.live_demo %}
+                    <a href="{{ project.live_demo }}" target="_blank" rel="noopener"
+                       class="text-blue-600 hover:underline">
+                        Live demo
+                    </a>
+                    {% endif %}
+
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" rel="noopener"
+                       class="text-slate-600 hover:underline">
+                        GitHub
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="text-slate-500">Projects coming soon.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COMMUNITY AND EVENTS
+===================================================== -->
+
+<section class="mt-6 grid lg:grid-cols-3 gap-6">
+
+    <div class="bg-gradient-to-br from-teal-600 to-emerald-700 text-white rounded-3xl shadow-md p-8">
+
+        <div class="text-4xl">🌱</div>
+
+        <h2 class="mt-4 text-2xl font-black">
+            Giving Back
+        </h2>
+
+        <p class="mt-3 text-teal-50 leading-7">
+            I believe knowledge, technology, and personal growth
+            can contribute to positive change. I value opportunities
+            to share knowledge, support others, and contribute to
+            meaningful community initiatives.
+        </p>
+
+        <div class="mt-6 grid grid-cols-2 gap-4 text-center">
+
+            <div class="bg-white/10 rounded-xl p-4">
+                <p class="text-3xl font-black">{{ volunteer_count }}</p>
+                <p class="text-xs text-teal-100 mt-1">Volunteers</p>
+            </div>
+
+            <div class="bg-white/10 rounded-xl p-4">
+                <p class="text-3xl font-black">{{ member_count }}</p>
+                <p class="text-xs text-teal-100 mt-1">Members</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'me' %}#contact"
+           class="mt-6 inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-teal-700 font-bold hover:bg-teal-50 transition">
+            <i class="fa-solid fa-hands-helping"></i>
+            Get involved
+        </a>
+
+    </div>
+
+
+    <div class="lg:col-span-2 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+        <div class="flex items-center justify-between gap-4">
+
+            <div>
+                <span class="text-rose-600 font-bold uppercase tracking-widest text-sm">
+                    Events
+                </span>
+
+                <h2 class="mt-3 text-3xl font-black text-slate-900">
+                    Events and activities
+                </h2>
+            </div>
+
+            <a href="{% url 'me' %}#experience"
+               class="text-sm text-blue-600 font-semibold hover:underline">
+                All
+            </a>
+
+        </div>
+
+        <div class="mt-8 grid sm:grid-cols-2 gap-4">
+
+            {% for event in events %}
+
+            <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 hover:border-blue-300 hover:shadow-md transition">
+
+                {% if event.start_date %}
+
+                <div class="w-14 h-14 shrink-0 rounded-xl bg-rose-500 text-white flex flex-col items-center justify-center">
+                    <span class="text-[10px] uppercase leading-none">
+                        {{ event.start_date|date:"M" }}
+                    </span>
+                    <span class="text-lg font-bold leading-none">
+                        {{ event.start_date|date:"d" }}
+                    </span>
+                </div>
+
+                {% endif %}
+
+                <div class="min-w-0">
+
+                    <h3 class="font-bold text-slate-900">{{ event.title }}</h3>
+
+                    <p class="text-sm text-slate-600 mt-1">
+                        {{ event.description|truncatewords:14 }}
+                    </p>
+
+                    {% if event.location %}
+                    <p class="text-xs text-slate-500 mt-2">
+                        <i class="fa-solid fa-location-dot mr-1 text-blue-500"></i>
+                        {{ event.location.name }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="col-span-full text-slate-500">
+                No events scheduled yet.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COMMUNITY WORK
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="text-center">
+
+        <span class="text-teal-600 font-bold uppercase tracking-widest text-sm">
+            Community work
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            Projects that reach people
+        </h2>
+
+        <p class="mt-4 text-slate-600 max-w-3xl mx-auto">
+            Beyond software, I appreciate projects and initiatives
+            that use creativity, technology, and collaboration
+            to make a positive contribution.
+        </p>
+
+    </div>
+
+    <div class="mt-10 grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        {% for item in portfolio_items %}
+
+        <div class="bg-slate-50 rounded-2xl overflow-hidden hover:-translate-y-1 hover:shadow-lg transition flex flex-col">
+
+            {% if item.image %}
+            <img src="{{ item.image.url }}"
+                 alt="{{ item.title }}"
+                 class="w-full h-44 object-cover">
+            {% endif %}
+
+            <div class="p-6 flex flex-col flex-grow">
+
+                <div class="flex items-center gap-3">
+
+                    <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-700 text-xs font-bold uppercase">
+                        {{ item.category }}
+                    </span>
+
+                    <span class="text-xs text-slate-400">
+                        {{ item.date_created|date:"M Y" }}
+                    </span>
+
+                </div>
+
+                <h3 class="mt-4 text-lg font-bold text-slate-900">
+                    {{ item.title }}
+                </h3>
+
+                <p class="mt-2 text-sm text-slate-600 flex-grow">
+                    {{ item.description|truncatewords:26 }}
+                </p>
+
+                {% if item.technology %}
+                <p class="mt-4 text-xs text-slate-500">
+                    <span class="font-semibold text-slate-700">Tools:</span>
+                    {{ item.technology|truncatewords:12 }}
+                </p>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="col-span-full text-center text-slate-500 py-8">
+            Community work coming soon.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     TESTIMONIALS
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="text-center">
+
+        <span class="text-amber-500 font-bold uppercase tracking-widest text-sm">
+            Testimonials
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            What people say
+        </h2>
+
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+
+        {% for testimonial in testimonials %}
+
+        <div class="bg-slate-50 rounded-2xl p-7">
+
+            <div class="text-yellow-400 tracking-widest">★★★★★</div>
+
+            <p class="mt-4 text-slate-600 italic leading-7">
+                “{{ testimonial.message }}”
+            </p>
+
+            <div class="mt-6 flex items-center gap-3">
+
+                {% if testimonial.image %}
+
+                <img src="{{ testimonial.image.url }}"
+                     alt="{{ testimonial.name }}"
+                     class="w-11 h-11 rounded-full object-cover">
+
+                {% else %}
+
+                <span class="w-11 h-11 rounded-full bg-blue-600 text-white flex items-center justify-center font-bold">
+                    {{ testimonial.name|slice:":1" }}
+                </span>
+
+                {% endif %}
+
+                <div>
+                    <p class="font-bold text-slate-900">{{ testimonial.name }}</p>
+                    <p class="text-xs text-slate-500">{{ testimonial.designation }}</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p class="col-span-full text-center text-slate-500 py-8">
+            Testimonials coming soon.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10">
+
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+        <div>
+            <span class="text-cyan-600 font-bold uppercase tracking-widest text-sm">
+                Gallery
+            </span>
+
+            <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+                Moments from my journey
+            </h2>
+        </div>
+
+        <a href="{% url 'me' %}#gallery"
+           class="px-6 py-3 rounded-xl bg-slate-900 text-white font-semibold hover:bg-blue-700 transition text-center">
+            Open gallery →
+        </a>
+
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+
+        {% for item in media %}
+
+        <a href="{% url 'me' %}#gallery"
+           class="group relative overflow-hidden rounded-2xl bg-slate-100 aspect-[4/3]">
+
+            {% if item.image %}
+
+            <img src="{{ item.image.url }}"
+                 alt="{{ item.title }}"
+                 class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+
+            {% endif %}
+
+            <span class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-3">
+                <span class="text-white text-sm font-semibold">{{ item.title }}</span>
+            </span>
+
+        </a>
+
+        {% empty %}
+
+        <p class="col-span-full text-center text-slate-500 py-8">
+            No photos yet.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FAQ
+===================================================== -->
+
+{% if faqs %}
+
+<section class="mt-6 bg-white rounded-3xl shadow-md p-8 sm:p-10"
+         x-data="{ open: null }">
+
+    <div class="text-center">
+
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            FAQ
+        </span>
+
+        <h2 class="mt-3 text-3xl sm:text-4xl font-black text-slate-900">
+            Frequently asked questions
+        </h2>
+
+    </div>
+
+    <div class="mt-10 max-w-4xl mx-auto">
+
+        {% for faq in faqs %}
+
+        <div class="border-b border-slate-200 last:border-0">
+
+            <button type="button"
+                    @click="open = open === {{ forloop.counter }} ? null : {{ forloop.counter }}"
+                    class="w-full text-left py-5 flex items-center justify-between gap-6">
+
+                <span class="font-bold text-slate-800 text-lg">
+                    {{ faq.question }}
+                </span>
+
+                <span class="text-blue-600 text-2xl font-bold"
+                      x-text="open === {{ forloop.counter }} ? '−' : '+'"></span>
+
+            </button>
+
+            <div x-show="open === {{ forloop.counter }}"
+                 x-transition
+                 class="pb-5 text-slate-600">
+                {{ faq.answer }}
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =====================================================
+     PERSONAL INTERESTS AND VALUES
+===================================================== -->
+
+<section class="mt-6">
+
+    <div class="mb-6">
+
+        <span class="text-blue-600 font-bold uppercase tracking-widest text-sm">
+            Beyond technology
+        </span>
+
+        <h2 class="mt-3 text-3xl font-black text-slate-900">
+            The person behind the profession
+        </h2>
+
+        <p class="mt-3 text-slate-600">
+            My interests, experiences, and values are an important
+            part of who I am beyond my academic and professional life.
+        </p>
+
+    </div>
+
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+
+        <div class="bg-amber-50 rounded-2xl p-7">
+            <div class="text-3xl">⚽</div>
+            <h3 class="mt-4 text-lg font-bold text-amber-800">
+                Football
+            </h3>
+            <p class="mt-2 text-slate-600 text-sm">
+                Football has been one of the activities I have enjoyed
+                since childhood. It represents fun, friendship, and
+                the spirit of teamwork.
+            </p>
+        </div>
+
+        <div class="bg-cyan-50 rounded-2xl p-7">
+            <div class="text-3xl">📷</div>
+            <h3 class="mt-4 text-lg font-bold text-cyan-800">
+                Photography
+            </h3>
+            <p class="mt-2 text-slate-600 text-sm">
+                I appreciate photography as a way of capturing
+                experiences, people, and memorable moments.
+            </p>
+        </div>
+
+        <div class="bg-purple-50 rounded-2xl p-7">
+            <div class="text-3xl">🧪</div>
+            <h3 class="mt-4 text-lg font-bold text-purple-800">
+                Curiosity and learning
+            </h3>
+            <p class="mt-2 text-slate-600 text-sm">
+                I enjoy discovering new ideas, understanding how
+                things work, and continuously expanding my knowledge.
+            </p>
+        </div>
+
+        <div class="bg-emerald-50 rounded-2xl p-7">
+            <div class="text-3xl">🌍</div>
+            <h3 class="mt-4 text-lg font-bold text-emerald-800">
+                Exploring
+            </h3>
+            <p class="mt-2 text-slate-600 text-sm">
+                From exploring my village as a child to discovering
+                new opportunities today, I value new experiences
+                and different perspectives.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FUN FACTS
+===================================================== -->
+
+<section class="mt-6 grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+
+    <div class="bg-purple-50 rounded-2xl p-7">
+        <div class="text-3xl">🧪</div>
+        <h3 class="mt-4 text-lg font-bold text-purple-800">
+            Fun facts
+        </h3>
+        <p class="mt-2 text-slate-600 text-sm">
+            I enjoy learning, discovering new ideas, and exploring
+            the connections between science and technology.
+        </p>
+    </div>
+
+    <div class="bg-rose-50 rounded-2xl p-7">
+        <div class="text-3xl">💭</div>
+        <h3 class="mt-4 text-lg font-bold text-rose-800">
+            Favourite quote
+        </h3>
+        <p class="mt-2 text-slate-600 text-sm italic">
+            “The best way to predict the future is to invent it.”
+            — Alan Kay
+        </p>
+    </div>
+
+    <div class="bg-emerald-50 rounded-2xl p-7">
+        <div class="text-3xl">🚀</div>
+        <h3 class="mt-4 text-lg font-bold text-emerald-800">
+            Right now
+        </h3>
+        <p class="mt-2 text-slate-600 text-sm">
+            Completing my Computer Science degree, building
+            software projects, and exploring artificial intelligence
+            and emerging technologies.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     PERSONAL PHILOSOPHY
+===================================================== -->
+
+<section class="mt-6 rounded-3xl bg-slate-900 text-white p-8 sm:p-12 shadow-xl">
+
+    <div class="max-w-4xl mx-auto text-center">
+
+        <span class="text-cyan-300 font-bold uppercase tracking-widest text-sm">
+            My philosophy
+        </span>
+
+        <h2 class="mt-4 text-3xl sm:text-4xl font-black">
+            Where you begin does not determine where you can go.
+        </h2>
+
+        <p class="mt-6 text-lg text-slate-300 leading-8">
+            Born in Karabala Village, Ratta, my journey has taught
+            me the value of discipline, respect, hard work, and
+            perseverance. I believe that consistent effort,
+            willingness to learn, and determination can open
+            opportunities and help turn ambitions into reality.
+        </p>
+
+        <p class="mt-5 text-lg text-cyan-300 font-semibold">
+            My story is still being written.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT CALL TO ACTION
+===================================================== -->
+
+<section class="mt-6 rounded-3xl bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white p-10 sm:p-14 text-center shadow-xl">
+
+    <h2 class="text-3xl sm:text-4xl font-black">
+        Let’s build something meaningful
+    </h2>
+
+    <p class="mt-4 text-blue-100 max-w-2xl mx-auto text-lg">
+        Whether you are interested in software development,
+        technology collaboration, professional opportunities,
+        or sharing ideas, I would be glad to connect with you.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-4">
+
+        <a href="{% url 'me' %}#contact"
+           class="px-8 py-4 rounded-xl bg-white text-blue-700 font-bold hover:bg-blue-50 transition">
+            <i class="fa-solid fa-paper-plane mr-2"></i>
+            Start a conversation
+        </a>
+
+        <a href="{% url 'me' %}"
+           class="px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 border border-white/30 font-semibold transition">
+            Back to home
+        </a>
+
+    </div>
+
+</section>
+
+</main>
+
+{% include "footer.html" %}
 
 </div>
 
